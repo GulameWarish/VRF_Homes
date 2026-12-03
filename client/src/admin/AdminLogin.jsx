@@ -5,8 +5,8 @@ import { useAuth } from '../context/AuthContext';
 import SEO from '../components/common/SEO';
 
 export default function AdminLogin() {
-  const [email, setEmail] = useState('admin@vrfhomes.com');
-  const [password, setPassword] = useState('Admin@12345');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   
@@ -30,11 +30,6 @@ export default function AdminLogin() {
     } finally {
       setLoading(false);
     }
-  };
-
-  const fillDemo = () => {
-    setEmail('admin@vrfhomes.com');
-    setPassword('Admin@12345');
   };
 
   return (
@@ -99,13 +94,7 @@ export default function AdminLogin() {
               </div>
 
               <div className="flex items-center justify-between text-xs pt-1">
-                <button
-                  type="button"
-                  onClick={fillDemo}
-                  className="text-hvac-600 hover:text-hvac-700 font-semibold"
-                >
-                  Use Demo Admin Credentials
-                </button>
+                <span className="text-slate-400">Authorized Personnel Only</span>
                 <span className="text-slate-400">Role: Executive</span>
               </div>
 

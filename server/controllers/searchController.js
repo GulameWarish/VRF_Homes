@@ -18,9 +18,11 @@ import {
   featuresData
 } from '../config/defaultData.js';
 
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 export const globalSearch = async (req, res) => {
   try {
-    const q = (req.query.q || '').trim();
+    const q = String(req.query.q || '').trim().slice(0, 100);
     if (!q || q.length < 2) {
       return res.json({
         success: true,
@@ -63,7 +65,7 @@ export const globalSearch = async (req, res) => {
       });
     }
 
-    const regex = new RegExp(q, 'i');
+    const regex = new RegExp(escapeRegex(q), 'i');
 
     const [
       commercial,

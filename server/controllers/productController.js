@@ -2,9 +2,13 @@ import mongoose from 'mongoose';
 import Product from '../models/Product.js';
 import { productsData } from '../config/defaultData.js';
 
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 export const getProducts = async (req, res) => {
   try {
-    const { category, brand, featured, search, limit = 50, page = 1 } = req.query;
+    const { category, brand, featured, search } = req.query;
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 50));
 
     if (mongoose.connection.readyState !== 1) {
       let filtered = [...productsData];
@@ -13,7 +17,8 @@ export const getProducts = async (req, res) => {
         filtered = filtered.filter(p => p.category && p.category.toLowerCase().includes(catTrim));
       }
       if (brand && brand !== 'All') {
-        const brandRegex = new RegExp(brand.replace(/[-+]/g, ' ').trim().replace(/\s+/g, '.*'), 'i');
+        const safeBrand = escapeRegex(String(brand).replace(/[-+]/g, ' ').trim()).replace(/\s+/g, '.*');
+        const brandRegex = new RegExp(safeBrand, 'i');
         filtered = filtered.filter(p => p.relatedBrands && p.relatedBrands.some(b => brandRegex.test(b)));
       }
       if (featured === 'true') {
@@ -60,12 +65,12 @@ export const getProducts = async (req, res) => {
       } else if (/^ahu|air handling/i.test(catTrim)) {
         query.category = { $regex: /ahu|handling/i };
       } else {
-        query.category = { $regex: new RegExp(`^${catTrim}$`, 'i') };
+        query.category = { $regex: new RegExp(`^${escapeRegex(catTrim)}$`, 'i') };
       }
     }
 
     if (brand && brand !== 'All') {
-      const normalizedBrand = brand.replace(/[-+]/g, ' ').trim().replace(/\s+/g, '.*');
+      const normalizedBrand = escapeRegex(String(brand).replace(/[-+]/g, ' ').trim()).replace(/\s+/g, '.*');
       query.relatedBrands = { $in: [new RegExp(normalizedBrand, 'i')] };
     }
 
@@ -74,10 +79,11 @@ export const getProducts = async (req, res) => {
     }
 
     if (search) {
+      const safeSearch = escapeRegex(String(search).trim().slice(0, 100));
       query.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } },
-        { category: { $regex: search, $options: 'i' } }
+        { name: { $regex: safeSearch, $options: 'i' } },
+        { description: { $regex: safeSearch, $options: 'i' } },
+        { category: { $regex: safeSearch, $options: 'i' } }
       ];
     }
 

@@ -1,8 +1,17 @@
 import express from 'express';
-import { upload } from '../middleware/upload.js';
+import rateLimit from 'express-rate-limit';
+import { upload, attachmentUpload } from '../middleware/upload.js';
 import { protect, authorize } from '../middleware/auth.js';
 
 const router = express.Router();
+
+const attachmentLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many file uploads from this IP, please try again later.' }
+});
 
 router.post('/', protect, authorize('admin', 'manager'), upload.single('file'), (req, res) => {
   if (!req.file) {
@@ -20,7 +29,7 @@ router.post('/', protect, authorize('admin', 'manager'), upload.single('file'), 
 });
 
 // Also allow public quote form attachment upload
-router.post('/attachment', upload.single('file'), (req, res) => {
+router.post('/attachment', attachmentLimiter, attachmentUpload.single('file'), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ success: false, message: 'No file uploaded' });
   }

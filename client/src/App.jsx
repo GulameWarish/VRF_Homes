@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, useLocation, Outlet, Link } from 'react-router-dom';
+import { Routes, Route, useLocation, Outlet, Link, Navigate } from 'react-router-dom';
+import { useAuth } from './context/AuthContext';
 
 // Components
 import Navbar from './components/layout/Navbar';
@@ -8,6 +9,22 @@ import LiveSearchModal from './components/modals/LiveSearchModal';
 import QuoteModal from './components/modals/QuoteModal';
 import FloatingContactWidget from './components/common/FloatingContactWidget';
 import CookieConsentBanner from './components/common/CookieConsentBanner';
+
+// Admin Pages
+import AdminLayout from './admin/AdminLayout';
+import AdminLogin from './admin/AdminLogin';
+import AdminDashboard from './admin/AdminDashboard';
+import AdminLeads from './admin/AdminLeads';
+import AdminProjects from './admin/AdminProjects';
+import AdminProducts from './admin/AdminProducts';
+import AdminCommercial from './admin/AdminCommercial';
+import AdminResidential from './admin/AdminResidential';
+import AdminBrands from './admin/AdminBrands';
+import AdminServices from './admin/AdminServices';
+import AdminBlogs from './admin/AdminBlogs';
+import AdminTestimonials from './admin/AdminTestimonials';
+import AdminFaqs from './admin/AdminFaqs';
+import AdminSettings from './admin/AdminSettings';
 
 // Public Pages
 import HomePage from './pages/HomePage';
@@ -83,6 +100,22 @@ function NotFoundPage({ onOpenQuote }) {
       </div>
     </div>
   );
+}
+
+// Protected Admin Route Wrapper
+function ProtectedAdminRoute({ children }) {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-100 text-slate-600 text-sm font-semibold">
+        Verifying session...
+      </div>
+    );
+  }
+  if (!isAuthenticated) {
+    return <Navigate to="/admin/login" replace />;
+  }
+  return children;
 }
 
 export default function App() {
@@ -163,6 +196,30 @@ export default function App() {
           
           {/* 404 Catch-All */}
           <Route path="*" element={<NotFoundPage onOpenQuote={handleOpenQuote} />} />
+        </Route>
+
+        {/* Admin Portal Routes */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedAdminRoute>
+              <AdminLayout />
+            </ProtectedAdminRoute>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="leads" element={<AdminLeads />} />
+          <Route path="projects" element={<AdminProjects />} />
+          <Route path="products" element={<AdminProducts />} />
+          <Route path="commercial" element={<AdminCommercial />} />
+          <Route path="residential" element={<AdminResidential />} />
+          <Route path="brands" element={<AdminBrands />} />
+          <Route path="services" element={<AdminServices />} />
+          <Route path="blogs" element={<AdminBlogs />} />
+          <Route path="testimonials" element={<AdminTestimonials />} />
+          <Route path="faqs" element={<AdminFaqs />} />
+          <Route path="settings" element={<AdminSettings />} />
         </Route>
       </Routes>
 
