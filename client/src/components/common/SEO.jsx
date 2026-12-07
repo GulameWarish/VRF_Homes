@@ -25,7 +25,7 @@ export default function SEO({ title, description, keywords, schemaData }) {
       metaKeywords.name = 'keywords';
       document.head.appendChild(metaKeywords);
     }
-    metaKeywords.content = keywords || 'vrfhome, vrf home, vrfsolution, vrf solution, acsolution, ac solution, hvac solution, ac repairing, ac maintenance, ac maintance, new ac install, new ac installation, ac amc, ductable ac, voltas, haier, carrier, hitachi, o general, mitsubishi electric, trane, new delhi, mumbai, noida, bangalore, chennai, kolkata, chandigarh, ahmedabad, lucknow';
+    metaKeywords.content = keywords || 'vrf ac, vrf system, vrf home, ac repair, ac service, ac installation, ac amc, ductable ac, central ac, vrv ac, cassette ac, hvac, blue star vrf, carrier ac, hitachi ac, o general ac, mitsubishi vrf, voltas ac, lucknow, delhi, kochi, noida, mumbai, bangalore';
 
     // Inject JSON-LD Schema if provided
     let scriptTag = document.getElementById('seo-jsonld');

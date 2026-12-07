@@ -1,12 +1,21 @@
 import React, { useState } from 'react';
-import { MessageCircle, Phone, Mail, X } from 'lucide-react';
+import { MessageCircle, Phone, Mail, X, Check } from 'lucide-react';
 
 export default function FloatingContactWidget({ onOpenQuote }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [copied, setCopied] = useState('');
 
   const phoneNumber = '+91 88969 21318';
   const cleanPhone = '918896921318';
   const email = 'sales@shuklaenterprises.in';
+
+  const copyText = (text, type) => {
+    try {
+      navigator.clipboard?.writeText(text);
+      setCopied(type);
+      setTimeout(() => setCopied(''), 2000);
+    } catch (_) {}
+  };
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end select-none">
@@ -33,22 +42,36 @@ export default function FloatingContactWidget({ onOpenQuote }) {
           </p>
 
           <div className="space-y-2">
-            {/* Direct Email */}
-            <a
-              href={`mailto:${email}?subject=VRF%20Homes%20HVAC%20Consultation`}
+            {/* Direct Email Form (Web3Forms -> Gmail) */}
+            <button
+              onClick={() => {
+                setIsOpen(false);
+                if (onOpenQuote) onOpenQuote({ enquiryType: 'Direct Email Enquiry' });
+              }}
               className="flex items-center justify-center space-x-2 w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm"
             >
               <Mail className="w-4 h-4" />
-              <span>Email Engineering Desk</span>
+              <span>Send Direct Email (Gmail Desk)</span>
+            </button>
+
+            {/* Mailto + Copy Fallback */}
+            <a
+              href={`mailto:${email}?subject=VRF%20Homes%20HVAC%20Consultation`}
+              onClick={() => copyText(email, 'email')}
+              className="flex items-center justify-center space-x-2 w-full py-2 px-3 rounded-xl bg-slate-100/80 hover:bg-slate-200/90 text-navy-950 text-[11px] font-semibold transition-colors border border-white/60"
+            >
+              {copied === 'email' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Mail className="w-3.5 h-3.5 text-[#059669]" />}
+              <span>{copied === 'email' ? 'Email Copied!' : email}</span>
             </a>
 
-            {/* Direct Phone Call */}
+            {/* Direct Phone Call + Copy */}
             <a
               href={`tel:+${cleanPhone}`}
+              onClick={() => copyText(phoneNumber, 'phone')}
               className="flex items-center justify-center space-x-2 w-full py-2.5 px-3 rounded-xl bg-slate-100/80 hover:bg-slate-200/90 text-navy-950 text-xs font-bold transition-colors border border-white/60"
             >
-              <Phone className="w-4 h-4 text-[#059669]" />
-              <span>Call: {phoneNumber}</span>
+              {copied === 'phone' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Phone className="w-4 h-4 text-[#059669]" />}
+              <span>{copied === 'phone' ? 'Number Copied!' : `Call: ${phoneNumber}`}</span>
             </a>
 
             {/* Quote Modal Trigger */}

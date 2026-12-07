@@ -4,6 +4,7 @@ import {
   ArrowRight, X, Lock, Building, FileCheck, Phone, Mail 
 } from 'lucide-react';
 import api from '../../services/api';
+import { submitLead } from '../../services/leadService';
 
 const SPEC_SHEETS = [
   {
@@ -108,15 +109,15 @@ export default function SpecSheetsSection({ onOpenQuote }) {
 
     setSubmitting(true);
     try {
-      // Register lead in backend/offline storage
-      await api.post('/enquiries', {
+      await submitLead({
         fullName: formData.fullName,
         mobile: formData.mobile,
         email: formData.email,
         city: 'Engineering Spec Download',
         segment: 'Commercial & Architect Portal',
         propertyType: formData.profession,
-        requirements: `Downloaded Technical Specification: ${selectedSheet.title} (${selectedSheet.brand})`
+        requirements: `Downloaded Technical Specification: ${selectedSheet.title} (${selectedSheet.brand})`,
+        leadSource: 'Spec Sheet Download'
       }).catch(() => {});
 
       // Backup locally
