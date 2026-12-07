@@ -8,6 +8,7 @@ import {
 export default function MegaMenuServices({ onClose, onOpenQuote }) {
   const services = [
     {
+      slug: 'hvac-design-consultation',
       title: 'HVAC Design & Consultation',
       icon: Compass,
       image: '/images/equipment/commercial-heavy-ductable-unit.jpg',
@@ -15,6 +16,7 @@ export default function MegaMenuServices({ onClose, onOpenQuote }) {
       badge: 'Engineering Sizing'
     },
     {
+      slug: 'ac-installation',
       title: 'AC Installation',
       icon: Wrench,
       image: '/images/real/outdoor-units-cantilever-row.jpg',
@@ -22,6 +24,7 @@ export default function MegaMenuServices({ onClose, onOpenQuote }) {
       badge: 'Certified Execution'
     },
     {
+      slug: 'ac-repair-troubleshooting',
       title: 'Repair & Troubleshooting',
       icon: Activity,
       image: '/images/real/outdoor-unit-testing-gauges.jpg',
@@ -29,6 +32,7 @@ export default function MegaMenuServices({ onClose, onOpenQuote }) {
       badge: 'Rapid Diagnostic'
     },
     {
+      slug: 'preventive-maintenance',
       title: 'Preventive Maintenance',
       icon: ShieldCheck,
       image: '/images/real/outdoor-units-installation-rack.jpg',
@@ -36,6 +40,7 @@ export default function MegaMenuServices({ onClose, onOpenQuote }) {
       badge: 'Lifecycle Care'
     },
     {
+      slug: 'annual-maintenance-contract-amc',
       title: 'Annual Maintenance Contract (AMC)',
       icon: Clock,
       image: '/images/real/outdoor-unit-control-pcb.jpg',
@@ -43,6 +48,7 @@ export default function MegaMenuServices({ onClose, onOpenQuote }) {
       badge: '24/7 SLA Support'
     },
     {
+      slug: 'system-upgradation',
       title: 'System Upgradation',
       icon: RefreshCw,
       image: '/images/commercial/retail-jet-nozzle-diffuser.jpg',
@@ -95,12 +101,10 @@ export default function MegaMenuServices({ onClose, onOpenQuote }) {
           {services.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div
+              <Link
                 key={idx}
-                onClick={() => {
-                  onClose();
-                  if (onOpenQuote) onOpenQuote({ serviceRequired: item.title, enquiryType: 'Service & Maintenance' });
-                }}
+                to={`/services/${item.slug}`}
+                onClick={onClose}
                 className="group relative flex bg-slate-50 hover:bg-white rounded-xl border border-slate-200/80 hover:border-amber-400 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer overflow-hidden"
               >
                 {/* Thumbnail Preview */}
@@ -130,11 +134,11 @@ export default function MegaMenuServices({ onClose, onOpenQuote }) {
                     </p>
                   </div>
                   <div className="flex items-center text-[10px] font-bold text-slate-700 group-hover:text-amber-600 mt-2">
-                    <span>Schedule service</span>
+                    <span>View service details</span>
                     <ArrowRight className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

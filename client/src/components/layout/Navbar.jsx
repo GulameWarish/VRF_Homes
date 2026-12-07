@@ -675,36 +675,32 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
                 <div className="mt-2 pl-3 pr-2 space-y-2 bg-white/5 rounded-xl p-3 border border-white/10 text-xs">
                   <div className="space-y-1.5">
                     {[
-                      'HVAC Design & Consultation',
-                      'AC Installation',
-                      'Repair & Troubleshooting',
-                      'Preventive Maintenance',
-                      'Annual Maintenance Contract (AMC)',
-                      'System Upgradation'
+                      { title: 'HVAC Design & Consultation', slug: 'hvac-design-consultation' },
+                      { title: 'AC Installation', slug: 'ac-installation' },
+                      { title: 'Repair & Troubleshooting', slug: 'ac-repair-troubleshooting' },
+                      { title: 'Preventive Maintenance', slug: 'preventive-maintenance' },
+                      { title: 'Annual Maintenance Contract (AMC)', slug: 'annual-maintenance-contract-amc' },
+                      { title: 'System Upgradation', slug: 'system-upgradation' }
                     ].map((svc, idx) => (
-                      <button
+                      <Link
                         key={idx}
-                        onClick={() => {
-                          setMobileMenuOpen(false);
-                          if (onOpenQuote) onOpenQuote({ serviceRequired: svc, enquiryType: 'Service & Maintenance' });
-                        }}
+                        to={`/services/${svc.slug}`}
+                        onClick={() => setMobileMenuOpen(false)}
                         className="w-full text-left p-2 rounded-lg hover:bg-white/10 flex items-center justify-between"
                       >
-                        <span className="font-semibold text-amber-200">{svc}</span>
+                        <span className="font-semibold text-amber-200">{svc.title}</span>
                         <ArrowRight className="w-3 h-3 text-amber-400" />
-                      </button>
+                      </Link>
                     ))}
                   </div>
                   <div className="pt-2 border-t border-white/10">
-                    <button
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        if (onOpenQuote) onOpenQuote({ enquiryType: 'Service & Maintenance Inspection' });
-                      }}
-                      className="w-full py-2 px-3 rounded-lg bg-amber-500 text-white font-bold text-xs text-center"
+                    <Link
+                      to="/services"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="block w-full py-2 px-3 rounded-lg bg-amber-500 text-white font-bold text-xs text-center"
                     >
-                      Schedule Service Inspection →
-                    </button>
+                      View All Services →
+                    </Link>
                   </div>
                 </div>
               )}
