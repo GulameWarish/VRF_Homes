@@ -348,7 +348,7 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
 
               {/* 5. SERVICES (Mega Menu) */}
               <DrawOutlineMenuTrigger
-                to="/quote"
+                to="/services"
                 label="SERVICES"
                 isOpen={activeDropdown === 'services'}
                 onMouseEnter={() => handleMouseEnter('services')}
