@@ -1,27 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { MapPin, ExternalLink, Building2, ShieldCheck, Navigation } from 'lucide-react';
 
 const MAP_LOCATIONS = [
-  {
-    id: 'lucknow',
-    name: 'Lucknow — Registered Office',
-    shortName: 'Lucknow HQ',
-    type: 'registered',
-    badge: 'Registered HQ',
-    x: 47.0,
-    y: 35.5,
-    address: '92, 200, 5, Gautam Buddha Marg, Nazirabad, Naka Hindola, Lucknow, Uttar Pradesh 226001',
-    mapUrl: 'https://www.google.com/maps/search/?api=1&query=92,+200,+5,+Gautam+Buddha+Marg,+Nazirabad,+Naka+Hindola,+Lucknow,+Uttar+Pradesh+226001',
-    services: 'VRF Engineering HQ, Residential & Commercial Sizing'
-  },
   {
     id: 'delhi',
     name: 'New Delhi — Delhi Office',
     shortName: 'Delhi Office',
     type: 'office',
     badge: 'Delhi Office',
-    x: 39.2,
-    y: 30.8,
+    lat: 28.6104,
+    lng: 77.0631,
+    color: '#059669',
     address: 'D313 A Gali, No 56, 60 Foota Rd, Mahavir Enclave Part 3, Uttam Nagar, Delhi, 110059',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=D313+A+Gali+No+56+60+Foota+Rd+Mahavir+Enclave+Part+3+Uttam+Nagar+Delhi+110059',
     services: 'Delhi NCR & Noida VRF Projects, AMC & Rapid Service'
@@ -32,8 +23,9 @@ const MAP_LOCATIONS = [
     shortName: 'Kochi (Commercial)',
     type: 'commercial',
     badge: 'Commercial Division',
-    x: 34.8,
-    y: 86.2,
+    lat: 10.1235,
+    lng: 76.3489,
+    color: '#0f766e',
     address: 'Keralam Aircon India Private Limited, 16/557A, Konathedath Road, PO, Kunnumpuram, Desom, Aluva, Kochi, Keralam 683102',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Keralam+Aircon+India+Private+Limited+16/557A+Konathedath+Road+Kunnumpuram+Desom+Aluva+Kochi+Kerala+683102',
     services: 'Commercial Chillers, Industrial VRF & South India Projects'
@@ -44,8 +36,9 @@ const MAP_LOCATIONS = [
     shortName: 'Chandigarh',
     type: 'hub',
     badge: 'North Hub',
-    x: 39.2,
-    y: 25.0,
+    lat: 30.7333,
+    lng: 76.7794,
+    color: '#0284c7',
     address: 'Chandigarh, Mohali & Panchkula HVAC Service Network',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Chandigarh+India',
     services: 'Luxury Villa VRF & Commercial Ductables'
@@ -56,8 +49,9 @@ const MAP_LOCATIONS = [
     shortName: 'Ahmedabad',
     type: 'hub',
     badge: 'West Hub',
-    x: 26.2,
-    y: 47.0,
+    lat: 23.0225,
+    lng: 72.5714,
+    color: '#0284c7',
     address: 'SG Highway & GIFT City, Ahmedabad, Gujarat',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Ahmedabad+Gujarat+India',
     services: 'High-Ambient 54°C VRF & Industrial Cooling'
@@ -68,8 +62,9 @@ const MAP_LOCATIONS = [
     shortName: 'Mumbai',
     type: 'hub',
     badge: 'West HQ Hub',
-    x: 25.6,
-    y: 59.8,
+    lat: 19.076,
+    lng: 72.8777,
+    color: '#0284c7',
     address: 'Mumbai, Thane & Navi Mumbai HVAC Engineering Hub',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mumbai+Maharashtra+India',
     services: 'Penthouse Concealed VRF & Coastal Anti-Corrosion'
@@ -80,8 +75,9 @@ const MAP_LOCATIONS = [
     shortName: 'Bangalore',
     type: 'hub',
     badge: 'South Hub',
-    x: 39.2,
-    y: 76.2,
+    lat: 12.9716,
+    lng: 77.5946,
+    color: '#0284c7',
     address: 'Bengaluru IT Corridor & Whitefield, Karnataka',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bengaluru+Karnataka+India',
     services: 'IT Parks, Server Precision AC & Villa VRF'
@@ -92,8 +88,9 @@ const MAP_LOCATIONS = [
     shortName: 'Chennai',
     type: 'hub',
     badge: 'South East Hub',
-    x: 47.2,
-    y: 79.8,
+    lat: 13.0827,
+    lng: 80.2707,
+    color: '#0284c7',
     address: 'OMR IT Corridor & Anna Nagar, Chennai, Tamil Nadu',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Chennai+Tamil+Nadu+India',
     services: 'Coastal Gold-Fin VRF & Commercial Chillers'
@@ -104,8 +101,9 @@ const MAP_LOCATIONS = [
     shortName: 'Kolkata',
     type: 'hub',
     badge: 'East Hub',
-    x: 60.0,
-    y: 50.0,
+    lat: 22.5726,
+    lng: 88.3639,
+    color: '#0284c7',
     address: 'Salt Lake Sector V & New Town, Kolkata, West Bengal',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kolkata+West+Bengal+India',
     services: 'Commercial Towers, Hospitals & Residential VRF'
@@ -113,13 +111,85 @@ const MAP_LOCATIONS = [
 ];
 
 export default function IndiaPresenceMap() {
-  const [activeId, setActiveId] = useState('lucknow');
-  const activeLoc = MAP_LOCATIONS.find((l) => l.id === activeId) || MAP_LOCATIONS[0];
+  const [selectedLoc, setSelectedLoc] = useState(null);
+  const mapContainerRef = useRef(null);
+  const mapInstanceRef = useRef(null);
+  const markersRef = useRef({});
 
-  const getPinColor = (type) => {
-    if (type === 'registered') return 'bg-rose-600 ring-rose-300 text-white';
-    if (type === 'office' || type === 'commercial') return 'bg-blue-600 ring-blue-300 text-white';
-    return 'bg-[#059669] ring-emerald-300 text-white';
+  useEffect(() => {
+    if (!mapContainerRef.current || mapInstanceRef.current) return;
+
+    const map = L.map(mapContainerRef.current, {
+      center: [21.5, 78.9],
+      zoom: 5,
+      minZoom: 4,
+      maxZoom: 16,
+      scrollWheelZoom: false
+    });
+
+    // Colorful real vector-style map tiles (CartoDB Voyager)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    MAP_LOCATIONS.forEach((loc) => {
+      const icon = L.divIcon({
+        className: 'vrf-map-pin',
+        html: `<div style="position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">
+          <span style="width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${loc.color};border:2.5px solid #ffffff;box-shadow:0 4px 12px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#ffffff;transform:rotate(45deg);"></span>
+          </span>
+        </div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 28],
+        popupAnchor: [0, -28]
+      });
+
+      const marker = L.marker([loc.lat, loc.lng], { icon }).addTo(map);
+
+      marker.bindPopup(`
+        <div style="min-width:210px;font-family:system-ui,sans-serif;">
+          <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:${loc.color};margin-bottom:2px;">${loc.badge}</div>
+          <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:4px;">${loc.name}</div>
+          <div style="font-size:11px;color:#475569;line-height:1.4;margin-bottom:8px;">${loc.address}</div>
+          <a href="${loc.mapUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 10px;background:${loc.color};color:#ffffff;font-size:11px;font-weight:700;border-radius:6px;text-decoration:none;">
+            Open in Google Maps &rarr;
+          </a>
+        </div>
+      `);
+
+      marker.on('click', () => {
+        setSelectedLoc(loc);
+      });
+
+      markersRef.current[loc.id] = marker;
+    });
+
+    mapInstanceRef.current = map;
+
+    return () => {
+      map.remove();
+      mapInstanceRef.current = null;
+      markersRef.current = {};
+    };
+  }, []);
+
+  const handleSelectLocation = (loc) => {
+    setSelectedLoc(loc);
+    if (mapInstanceRef.current && markersRef.current[loc.id]) {
+      mapInstanceRef.current.flyTo([loc.lat, loc.lng], 11, { duration: 0.9 });
+      markersRef.current[loc.id].openPopup();
+    }
+  };
+
+  const resetZoom = () => {
+    setSelectedLoc(null);
+    if (mapInstanceRef.current) {
+      mapInstanceRef.current.flyTo([21.5, 78.9], 5, { duration: 0.8 });
+      mapInstanceRef.current.closePopup();
+    }
   };
 
   return (
@@ -133,104 +203,82 @@ export default function IndiaPresenceMap() {
             Interactive Office &amp; Service Presence Map
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 mt-2">
-            Hover over any location pin on the India map to view the exact office address, and click to open directly in Google Maps.
+            Click any location pin on the live map to inspect office details and open the exact Google Maps direction.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Real India Map Image Container with Interactive Google Map Pins */}
-          <div className="lg:col-span-7 relative rounded-3xl bg-white p-3 sm:p-5 shadow-2xl border border-white/20">
-            <div className="relative w-full max-w-[540px] mx-auto select-none rounded-2xl overflow-hidden">
-              <img
-                src="/images/india-service-map.jpg"
-                alt="VRF Homes Pan-India Office and Service Presence Map"
-                className="w-full h-auto block"
-              />
-
-              {/* Interactive Google Maps Pins Overlaid on Exact Map Coordinates */}
-              {MAP_LOCATIONS.map((loc) => {
-                const isActive = activeId === loc.id;
-                const pinColor = getPinColor(loc.type);
-                return (
-                  <div
-                    key={loc.id}
-                    style={{ left: `${loc.x}%`, top: `${loc.y}%` }}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
-                    onMouseEnter={() => setActiveId(loc.id)}
-                  >
-                    <a
-                      href={loc.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onFocus={() => setActiveId(loc.id)}
-                      title={`Click to open ${loc.name} in Google Maps`}
-                      className={`relative flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full ring-2 shadow-lg transition-transform duration-200 cursor-pointer ${pinColor} ${
-                        isActive ? 'scale-125 ring-4 z-30' : 'hover:scale-115 opacity-95'
-                      }`}
-                    >
-                      <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                    </a>
-
-                    {/* Hover Google Maps Tooltip */}
-                    {isActive && (
-                      <div className="hidden sm:block absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-60 bg-navy-950/95 backdrop-blur-xl text-white rounded-xl p-3 border border-emerald-400/50 shadow-2xl z-40 pointer-events-auto">
-                        <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-0.5">
-                          {loc.badge}
-                        </div>
-                        <div className="text-xs font-extrabold text-white mb-1">{loc.name}</div>
-                        <p className="text-[10px] text-slate-300 leading-snug mb-2 line-clamp-2">
-                          {loc.address}
-                        </p>
-                        <a
-                          href={loc.mapUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center space-x-1 text-[10px] font-extrabold text-emerald-400 hover:text-emerald-300 hover:underline"
-                        >
-                          <MapPin className="w-3 h-3" />
-                          <span>Click for Google Map</span>
-                          <ExternalLink className="w-2.5 h-2.5" />
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Real Interactive Leaflet Map */}
+          <div className="lg:col-span-7 rounded-3xl bg-white p-2.5 sm:p-3 shadow-2xl border border-white/20 overflow-hidden">
+            <div
+              ref={mapContainerRef}
+              className="w-full h-[380px] sm:h-[460px] rounded-2xl overflow-hidden z-10"
+            />
+            <div className="mt-2.5 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#059669]" /> Delhi &amp; Commercial Offices
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#0284c7]" /> Regional Service Hubs
+                </span>
+              </div>
+              {selectedLoc && (
+                <button
+                  type="button"
+                  onClick={resetZoom}
+                  className="text-[#059669] font-bold hover:underline cursor-pointer"
+                >
+                  Reset India View
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Right Side: Interactive Office & Hub Details */}
+          {/* Right Side: Click-to-Reveal Location Card & Hub Selector */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 shadow-xl">
-              <div className="flex items-center justify-between mb-3">
-                <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
-                  {activeLoc.badge}
-                </span>
-                <Building2 className="w-5 h-5 text-emerald-300" />
+            {selectedLoc ? (
+              <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 shadow-xl">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
+                    {selectedLoc.badge}
+                  </span>
+                  <Building2 className="w-5 h-5 text-emerald-300" />
+                </div>
+
+                <h3 className="text-xl font-extrabold text-white mb-2">{selectedLoc.name}</h3>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mb-3">
+                  {selectedLoc.address}
+                </p>
+                <div className="text-xs text-emerald-300 font-semibold mb-5 flex items-center space-x-1.5">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>{selectedLoc.services}</span>
+                </div>
+
+                <a
+                  href={selectedLoc.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm inline-flex items-center justify-center space-x-2 transition-colors shadow-lg"
+                >
+                  <MapPin className="w-4 h-4" />
+                  <span>Open Exact Pin in Google Maps</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
               </div>
-
-              <h3 className="text-xl font-extrabold text-white mb-2">{activeLoc.name}</h3>
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mb-3">
-                {activeLoc.address}
-              </p>
-              <div className="text-xs text-emerald-300 font-semibold mb-5 flex items-center space-x-1.5">
-                <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>{activeLoc.services}</span>
+            ) : (
+              <div className="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-6 shadow-xl text-center">
+                <MapPin className="w-8 h-8 text-emerald-300 mx-auto mb-2" />
+                <h3 className="text-base font-extrabold text-white mb-1">
+                  Click a Map Pin or Hub Below
+                </h3>
+                <p className="text-xs text-slate-300">
+                  Select any pin on the interactive India map or pick a city hub below to view its address and open Google Maps.
+                </p>
               </div>
+            )}
 
-              <a
-                href={activeLoc.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm inline-flex items-center justify-center space-x-2 transition-colors shadow-lg"
-              >
-                <MapPin className="w-4 h-4" />
-                <span>Open Exact Pin in Google Maps</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </div>
-
-            {/* Quick Select Buttons for All Locations */}
+            {/* Quick Select Buttons for Locations */}
             <div className="bg-white/5 border border-white/10 rounded-3xl p-5">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
                 Select Office or Regional Hub
@@ -240,10 +288,9 @@ export default function IndiaPresenceMap() {
                   <button
                     key={loc.id}
                     type="button"
-                    onMouseEnter={() => setActiveId(loc.id)}
-                    onClick={() => setActiveId(loc.id)}
-                    className={`px-3 py-2 rounded-xl text-left text-xs font-bold transition-all border ${
-                      activeId === loc.id
+                    onClick={() => handleSelectLocation(loc)}
+                    className={`px-3 py-2 rounded-xl text-left text-xs font-bold transition-all border cursor-pointer ${
+                      selectedLoc?.id === loc.id
                         ? 'bg-emerald-500 text-navy-950 border-emerald-400 shadow-md'
                         : 'bg-white/5 text-slate-200 border-white/10 hover:bg-white/10'
                     }`}

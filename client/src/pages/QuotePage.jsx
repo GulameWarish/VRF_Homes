@@ -8,6 +8,7 @@ import {
 import api from '../services/api';
 import { submitLead } from '../services/leadService';
 import SEO from '../components/common/SEO';
+import IndiaPresenceMap from '../components/sections/IndiaPresenceMap';
 
 export default function QuotePage() {
   const [formData, setFormData] = useState({
@@ -760,6 +761,9 @@ export default function QuotePage() {
 
         </div>
       </div>
+
+      {/* Interactive Real India Map for Branch & Service Locations */}
+      <IndiaPresenceMap />
     </>
   );
 }

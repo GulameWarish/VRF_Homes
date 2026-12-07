@@ -48,7 +48,7 @@ function ScrollToTop() {
 // Public Layout wrapper with Navbar, Footer, and Modals
 function PublicLayout({ onOpenQuote, onOpenSearch }) {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 overflow-x-hidden">
       <Navbar onOpenQuote={onOpenQuote} onOpenSearch={onOpenSearch} />
       <main className="flex-grow">
         <Outlet />

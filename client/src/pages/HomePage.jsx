@@ -6,7 +6,6 @@ import SEO from '../components/common/SEO';
 import HeroSection from '../components/sections/HeroSection';
 import VrfHomeIntroSection from '../components/sections/VrfHomeIntroSection';
 import VrfMainFeaturesSection from '../components/sections/VrfMainFeaturesSection';
-import IndiaPresenceMap from '../components/sections/IndiaPresenceMap';
 import CtaSection from '../components/sections/CtaSection';
 
 // Major Upgrade: Exit Intent Popup Modal
@@ -152,36 +151,11 @@ export default function HomePage({ onOpenQuote }) {
       {/* 1. Hero Section: Outdoor Unit Control Image & Interactive Villa Cutaway */}
       <HeroSection settings={settings} onOpenQuote={onOpenQuote} />
 
-      {/* Google SEO Targeted City & Service Strip */}
-      <section className="bg-navy-950 text-white border-y border-slate-800 py-3.5 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center space-x-2 text-emerald-300 font-bold uppercase tracking-wider shrink-0">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-            <span>Active Service Hubs & Certified Technicians:</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            {targetCities.map((c) => (
-              <a
-                key={c.slug}
-                href={`/locations/${c.slug}`}
-                className="px-2.5 py-1 rounded bg-slate-900 hover:bg-[#059669] text-slate-300 hover:text-white border border-slate-800 transition-colors text-[11px] font-semibold"
-                title={`VRF Solution, AC Repairing & New AC Install in ${c.name}`}
-              >
-                📍 {c.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 2. VRF Home Introduction & Why Choose VRF Homes */}
       <VrfHomeIntroSection onOpenQuote={onOpenQuote} />
 
       {/* 4. Main Features with Technical Blueprint & CAD Drawing Style Graphics */}
       <VrfMainFeaturesSection onOpenQuote={onOpenQuote} />
-
-      {/* 5. Interactive Pan-India Google Maps Presence */}
-      <IndiaPresenceMap />
 
       {/* Final Conversion Action Banner */}
       <CtaSection onOpenQuote={onOpenQuote} settings={settings} />

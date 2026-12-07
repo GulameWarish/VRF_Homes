@@ -1,15 +1,34 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { 
-  ArrowRight, Sliders, Volume2, VolumeX, Wind, Zap, ShieldCheck, Play, Pause, Film, LayoutGrid
+  ArrowRight, ChevronLeft, ChevronRight, Sliders, Volume2, VolumeX, Wind, Zap, ShieldCheck, Play, Pause, Film, LayoutGrid
 } from 'lucide-react';
 
 export default function HeroSection({ settings, onOpenQuote }) {
   const [selectedUnit, setSelectedUnit] = useState(1); // default active unit starts from Unit 1
   const [viewMode, setViewMode] = useState('video'); // 'video' | 'interactive'
+  const [autoSlide, setAutoSlide] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (!autoSlide) return;
+    const timer = setInterval(() => {
+      setViewMode((prev) => (prev === 'video' ? 'interactive' : 'video'));
+    }, 8000);
+    return () => clearInterval(timer);
+  }, [autoSlide]);
+
+  const handleManualSlide = (mode) => {
+    setAutoSlide(false);
+    setViewMode(mode);
+  };
+
+  const toggleSlide = () => {
+    setAutoSlide(false);
+    setViewMode((prev) => (prev === 'video' ? 'interactive' : 'video'));
+  };
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -50,7 +69,7 @@ export default function HeroSection({ settings, onOpenQuote }) {
       noise: '20 dB(A)',
       features: '360° uniform airflow distribution with whisper-quiet DC fan motor and motorized vanes.',
       image: '/images/units/unit4-ducted.svg',
-      calloutPos: 'top-20 left-12 sm:top-24 sm:left-24',
+      calloutPos: 'bottom-4 right-6 sm:bottom-6 sm:right-10',
       pinPos: { top: '65%', left: '42%' }
     },
     {
@@ -62,7 +81,7 @@ export default function HeroSection({ settings, onOpenQuote }) {
       noise: '19 dB(A)',
       features: 'Ultra-slim profile with precision thermostat for rapid cooling.',
       image: '/images/units/unit5-split.svg',
-      calloutPos: 'top-24 left-4 sm:top-28 sm:left-8',
+      calloutPos: 'top-14 left-4 sm:top-16 sm:left-6',
       pinPos: { top: '56%', left: '22%' }
     },
     {
@@ -112,10 +131,10 @@ export default function HeroSection({ settings, onOpenQuote }) {
         </p>
 
         {/* View Mode Toggle Switcher: 3D Video Simulation vs Interactive Floor Plan */}
-        <div className="flex items-center justify-center gap-2 mt-4 mb-2">
+        <div className="flex flex-wrap items-center justify-center gap-2 mt-4 mb-2">
           <button
             type="button"
-            onClick={() => setViewMode('video')}
+            onClick={() => handleManualSlide('video')}
             className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs ${
               viewMode === 'video'
                 ? 'bg-[#059669] text-white shadow-md shadow-[#059669]/30 scale-105'
@@ -127,7 +146,7 @@ export default function HeroSection({ settings, onOpenQuote }) {
           </button>
           <button
             type="button"
-            onClick={() => setViewMode('interactive')}
+            onClick={() => handleManualSlide('interactive')}
             className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all shadow-xs ${
               viewMode === 'interactive'
                 ? 'bg-[#059669] text-white shadow-md shadow-[#059669]/30 scale-105'
@@ -139,12 +158,13 @@ export default function HeroSection({ settings, onOpenQuote }) {
           </button>
         </div>
 
-        {/* Quick Unit Selector Pills (Swipeable on Mobile) */}
-        <div className="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 mt-2 overflow-x-auto no-scrollbar py-1 px-1 sm:px-0">
+        {/* Quick Unit Selector Pills (Responsive Wrap) */}
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-2 py-1 px-1 sm:px-0">
           {indoorUnits.map((unit) => (
             <button
               key={unit.id}
               onClick={() => {
+                setAutoSlide(false);
                 setSelectedUnit(unit.id);
                 setViewMode('interactive');
               }}
@@ -157,6 +177,45 @@ export default function HeroSection({ settings, onOpenQuote }) {
               {unit.title}: {unit.room.split('&')[0]}
             </button>
           ))}
+        </div>
+
+        {/* Bottom Prev / Next Slider Arrow Controls */}
+        <div className="flex items-center justify-center gap-4 mt-4">
+          <button
+            type="button"
+            onClick={toggleSlide}
+            aria-label="Previous Slide"
+            className="w-10 h-10 rounded-full bg-white hover:bg-[#059669] text-navy-950 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border border-slate-200 shadow-xs text-xs font-bold text-slate-700">
+            <button
+              type="button"
+              onClick={() => handleManualSlide('video')}
+              className={`w-2.5 h-2.5 rounded-full transition-all ${viewMode === 'video' ? 'bg-[#059669] w-6' : 'bg-slate-300'}`}
+              aria-label="Slide 1"
+            />
+            <button
+              type="button"
+              onClick={() => handleManualSlide('interactive')}
+              className={`w-2.5 h-2.5 rounded-full transition-all ${viewMode === 'interactive' ? 'bg-[#059669] w-6' : 'bg-slate-300'}`}
+              aria-label="Slide 2"
+            />
+            <span className="ml-1 text-[11px] text-slate-500">
+              {viewMode === 'video' ? '1 / 2' : '2 / 2'}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleSlide}
+            aria-label="Next Slide"
+            className="w-10 h-10 rounded-full bg-white hover:bg-[#059669] text-navy-950 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
         </div>
       </div>
 
@@ -394,6 +453,45 @@ export default function HeroSection({ settings, onOpenQuote }) {
             </div>
           </div>
         </div>
+
+        {/* Bottom Prev / Next Slider Arrow Controls */}
+        <div className="flex items-center justify-center gap-4 mt-4">
+          <button
+            type="button"
+            onClick={toggleSlide}
+            aria-label="Previous Slide"
+            className="w-10 h-10 rounded-full bg-white hover:bg-[#059669] text-navy-950 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border border-slate-200 shadow-xs text-xs font-bold text-slate-700">
+            <button
+              type="button"
+              onClick={() => handleManualSlide('video')}
+              className={`w-2.5 h-2.5 rounded-full transition-all ${viewMode === 'video' ? 'bg-[#059669] w-6' : 'bg-slate-300'}`}
+              aria-label="Slide 1"
+            />
+            <button
+              type="button"
+              onClick={() => handleManualSlide('interactive')}
+              className={`w-2.5 h-2.5 rounded-full transition-all ${viewMode === 'interactive' ? 'bg-[#059669] w-6' : 'bg-slate-300'}`}
+              aria-label="Slide 2"
+            />
+            <span className="ml-1 text-[11px] text-slate-500">
+              {viewMode === 'video' ? '1 / 2' : '2 / 2'}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleSlide}
+            aria-label="Next Slide"
+            className="w-10 h-10 rounded-full bg-white hover:bg-[#059669] text-navy-950 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
       </div>
 
       {/* Feature Highlights Grid Below Hero (Responsive Glass Cards) */}
@@ -436,6 +534,45 @@ export default function HeroSection({ settings, onOpenQuote }) {
             <div className="text-xs sm:text-sm font-bold text-navy-950 truncate">Individual Control</div>
             <div className="text-[10px] sm:text-[11px] text-slate-500 truncate">Room-by-Room Tuning</div>
           </div>
+        </div>
+
+        {/* Bottom Prev / Next Slider Arrow Controls */}
+        <div className="flex items-center justify-center gap-4 mt-4">
+          <button
+            type="button"
+            onClick={toggleSlide}
+            aria-label="Previous Slide"
+            className="w-10 h-10 rounded-full bg-white hover:bg-[#059669] text-navy-950 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border border-slate-200 shadow-xs text-xs font-bold text-slate-700">
+            <button
+              type="button"
+              onClick={() => handleManualSlide('video')}
+              className={`w-2.5 h-2.5 rounded-full transition-all ${viewMode === 'video' ? 'bg-[#059669] w-6' : 'bg-slate-300'}`}
+              aria-label="Slide 1"
+            />
+            <button
+              type="button"
+              onClick={() => handleManualSlide('interactive')}
+              className={`w-2.5 h-2.5 rounded-full transition-all ${viewMode === 'interactive' ? 'bg-[#059669] w-6' : 'bg-slate-300'}`}
+              aria-label="Slide 2"
+            />
+            <span className="ml-1 text-[11px] text-slate-500">
+              {viewMode === 'video' ? '1 / 2' : '2 / 2'}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleSlide}
+            aria-label="Next Slide"
+            className="w-10 h-10 rounded-full bg-white hover:bg-[#059669] text-navy-950 hover:text-white border border-slate-200 shadow-md flex items-center justify-center transition-all cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
         </div>
       </div>
     </section>

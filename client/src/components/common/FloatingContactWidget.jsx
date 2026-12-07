@@ -42,45 +42,13 @@ export default function FloatingContactWidget({ onOpenQuote }) {
           </p>
 
           <div className="space-y-2">
-            {/* Direct Email Form (Web3Forms -> Gmail) */}
-            <button
-              onClick={() => {
-                setIsOpen(false);
-                if (onOpenQuote) onOpenQuote({ enquiryType: 'Direct Email Enquiry' });
-              }}
-              className="flex items-center justify-center space-x-2 w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Send Direct Email (Gmail Desk)</span>
-            </button>
-
-            {/* Mailto + Copy Fallback */}
-            <a
-              href={`mailto:${email}?subject=VRF%20Homes%20HVAC%20Consultation`}
-              onClick={() => copyText(email, 'email')}
-              className="flex items-center justify-center space-x-2 w-full py-2 px-3 rounded-xl bg-slate-100/80 hover:bg-slate-200/90 text-navy-950 text-[11px] font-semibold transition-colors border border-white/60"
-            >
-              {copied === 'email' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Mail className="w-3.5 h-3.5 text-[#059669]" />}
-              <span>{copied === 'email' ? 'Email Copied!' : email}</span>
-            </a>
-
-            {/* Direct Phone Call + Copy */}
-            <a
-              href={`tel:+${cleanPhone}`}
-              onClick={() => copyText(phoneNumber, 'phone')}
-              className="flex items-center justify-center space-x-2 w-full py-2.5 px-3 rounded-xl bg-slate-100/80 hover:bg-slate-200/90 text-navy-950 text-xs font-bold transition-colors border border-white/60"
-            >
-              {copied === 'phone' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Phone className="w-4 h-4 text-[#059669]" />}
-              <span>{copied === 'phone' ? 'Number Copied!' : `Call: ${phoneNumber}`}</span>
-            </a>
-
-            {/* Quote Modal Trigger */}
+            {/* Quote Modal Trigger Only */}
             <button
               onClick={() => {
                 setIsOpen(false);
                 if (onOpenQuote) onOpenQuote();
               }}
-              className="flex items-center justify-center space-x-2 w-full py-2.5 px-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold transition-colors shadow-sm"
+              className="flex items-center justify-center space-x-2 w-full py-3 px-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold transition-colors shadow-sm"
             >
               <span>Get a Free Estimate</span>
             </button>
