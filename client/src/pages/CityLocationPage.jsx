@@ -1,7 +1,7 @@
 import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { 
-  MapPin, Phone, MessageCircle, Wrench, ShieldCheck, 
+  MapPin, Phone, Mail, Wrench, ShieldCheck, 
   CheckCircle2, ArrowRight, Zap, Building2, 
   Home, Award, Clock, HelpCircle
 } from 'lucide-react';
@@ -11,11 +11,10 @@ const CITY_DATA = {
   'new-delhi': {
     name: 'New Delhi',
     state: 'Delhi NCR',
-    office: '14A, Uttam Vihar, Block F, Mahavir Enclave Part 3, Bindapur, New Delhi - 110059',
+    office: 'D313 A Gali, No 56, 60 Foota Rd, Mahavir Enclave Part 3, Uttam Nagar, Delhi, 110059',
     phone: '+91 88969 21318',
-    whatsapp: '918896921318',
     coverage: ['South Delhi', 'Dwarka', 'Vasant Kunj', 'Rohini', 'Connaught Place', 'Janakpuri', 'Punjabi Bagh', 'Saket'],
-    popularBrands: ['Voltas', 'Mitsubishi Electric', 'Haier', 'Carrier', 'O General', 'Hitachi', 'Trane']
+    popularBrands: ['Blue Star', 'Voltas', 'Mitsubishi Electric', 'Haier', 'Carrier', 'O General', 'Hitachi', 'Trane']
   },
   'mumbai': {
     name: 'Mumbai',
@@ -38,11 +37,18 @@ const CITY_DATA = {
   'lucknow': {
     name: 'Lucknow',
     state: 'Uttar Pradesh',
-    office: 'UGF 8, 92/200, Unnao Arcade Building, 5 Gautam Buddha Marg, Lucknow - 226018',
+    office: '92, 200, 5, Gautam Buddha Marg, Nazirabad, Naka Hindola, Lucknow, Uttar Pradesh 226001',
     phone: '+91 88969 21318',
-    whatsapp: '918896921318',
     coverage: ['Gomti Nagar', 'Hazratganj', 'Aliganj', 'Indira Nagar', 'Mahanagar', 'Vibhuti Khand', 'Sushant Golf City'],
-    popularBrands: ['Voltas', 'Haier', 'Carrier', 'Hitachi', 'Mitsubishi Electric', 'O General', 'Trane']
+    popularBrands: ['Blue Star', 'Voltas', 'Haier', 'Carrier', 'Hitachi', 'Mitsubishi Electric', 'O General', 'Trane']
+  },
+  'kochi': {
+    name: 'Kochi',
+    state: 'Kerala',
+    office: 'Keralam Aircon India Private Limited, 16/557A, Konathedath Road, PO, Kunnumpuram, Desom, Aluva, Kochi, Keralam 683102',
+    phone: '+91 88969 21318',
+    coverage: ['Aluva', 'Edappally', 'Kakkanad Infopark', 'MG Road', 'Vyttila', 'Kalamassery', 'Fort Kochi', 'Thrissur'],
+    popularBrands: ['Blue Star', 'O General', 'Mitsubishi Electric', 'Carrier', 'Hitachi', 'Voltas', 'Haier', 'Trane']
   },
   'bangalore': {
     name: 'Bangalore',
@@ -218,13 +224,11 @@ export default function CityLocationPage({ onOpenQuote }) {
             </a>
 
             <a
-              href={`https://wa.me/${city.whatsapp}?text=Hi%20VRF%20Homes,%20I%20need%20AC%20/%20VRF%20service%20in%20${encodeURIComponent(city.name)}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:sales@shuklaenterprises.in?subject=${encodeURIComponent(`AC / VRF Service Enquiry in ${city.name}`)}`}
               className="px-5 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center space-x-2"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp Us</span>
+              <Mail className="w-4 h-4" />
+              <span>Email {city.name} Desk</span>
             </a>
           </div>
 

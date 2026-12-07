@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, ArrowRight, ShieldCheck, Phone, MessageCircle } from 'lucide-react';
+import { MapPin, ArrowRight } from 'lucide-react';
 import SEO from '../components/common/SEO';
+import IndiaPresenceMap from '../components/sections/IndiaPresenceMap';
 
 const CITIES = [
   {
@@ -29,8 +30,15 @@ const CITIES = [
     name: 'Lucknow',
     slug: 'lucknow',
     state: 'Uttar Pradesh',
-    highlights: 'Registered Regional Office & Central UP HVAC Hub',
+    highlights: 'Registered Office: 92, 200, 5, Gautam Buddha Marg, Nazirabad, Naka Hindola (226001)',
     coverage: 'Gomti Nagar, Hazratganj, Aliganj, Indira Nagar'
+  },
+  {
+    name: 'Kochi',
+    slug: 'kochi',
+    state: 'Kerala',
+    highlights: 'Commercial Division: Keralam Aircon India Pvt. Ltd., Kunnumpuram, Aluva (683102)',
+    coverage: 'Aluva, Edappally, Kakkanad Infopark, MG Road, Thrissur'
   },
   {
     name: 'Bangalore',
@@ -92,6 +100,9 @@ export default function LocationsHubPage({ onOpenQuote }) {
           </p>
         </div>
       </section>
+
+      {/* Interactive India Google Maps Presence */}
+      <IndiaPresenceMap />
 
       {/* Grid */}
       <section className="py-16 bg-slate-50">

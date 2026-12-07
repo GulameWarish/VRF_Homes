@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { MessageCircle, Phone, X, Send } from 'lucide-react';
+import { MessageCircle, Phone, Mail, X } from 'lucide-react';
 
 export default function FloatingContactWidget({ onOpenQuote }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const phoneNumber = '+91 88969 21318';
   const cleanPhone = '918896921318';
-  const whatsappUrl = `https://wa.me/${cleanPhone}?text=Hi%20VRF%20Homes%20Team,%20I%20would%20like%20to%20request%20an%20HVAC%20/%20VRF%20air%20conditioning%20consultation.`;
+  const email = 'sales@shuklaenterprises.in';
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end select-none">
@@ -33,15 +33,13 @@ export default function FloatingContactWidget({ onOpenQuote }) {
           </p>
 
           <div className="space-y-2">
-            {/* WhatsApp */}
+            {/* Direct Email */}
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${email}?subject=VRF%20Homes%20HVAC%20Consultation`}
               className="flex items-center justify-center space-x-2 w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>Chat on WhatsApp</span>
+              <Mail className="w-4 h-4" />
+              <span>Email Engineering Desk</span>
             </a>
 
             {/* Direct Phone Call */}

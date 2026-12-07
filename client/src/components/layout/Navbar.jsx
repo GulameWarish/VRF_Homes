@@ -274,15 +274,13 @@ export default function Navbar({ onOpenQuote, onOpenSearch }) {
             </button>
           </form>
 
-          {/* WhatsApp Direct */}
+          {/* Direct Call */}
           <a
-            href={`https://wa.me/${(settings?.whatsapp || '918896921318').replace(/[^0-9]/g, '')}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`tel:${(settings?.phone || '+918896921318').replace(/[^0-9+]/g, '')}`}
             className="flex items-center space-x-1 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-2.5 sm:px-3.5 py-1.5 rounded-md transition-colors shadow-sm shrink-0"
           >
-            <MessageCircle className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">WhatsApp</span>
+            <Phone className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Call Expert</span>
           </a>
 
           {/* Mobile Search Icon */}

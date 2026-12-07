@@ -6,6 +6,7 @@ import SEO from '../components/common/SEO';
 import HeroSection from '../components/sections/HeroSection';
 import VrfHomeIntroSection from '../components/sections/VrfHomeIntroSection';
 import VrfMainFeaturesSection from '../components/sections/VrfMainFeaturesSection';
+import IndiaPresenceMap from '../components/sections/IndiaPresenceMap';
 import CtaSection from '../components/sections/CtaSection';
 
 // Major Upgrade: Exit Intent Popup Modal
@@ -42,6 +43,40 @@ export default function HomePage({ onOpenQuote }) {
     telephone: settings?.phone || '+91 88969 21318',
     email: settings?.email || 'sales@shuklaenterprises.in',
     priceRange: '₹₹',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '92, 200, 5, Gautam Buddha Marg, Nazirabad, Naka Hindola',
+      addressLocality: 'Lucknow',
+      addressRegion: 'Uttar Pradesh',
+      postalCode: '226001',
+      addressCountry: 'IN'
+    },
+    department: [
+      {
+        '@type': 'HVACBusiness',
+        name: 'VRF Homes — Delhi Office',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'D313 A Gali, No 56, 60 Foota Rd, Mahavir Enclave Part 3, Uttam Nagar',
+          addressLocality: 'New Delhi',
+          addressRegion: 'Delhi',
+          postalCode: '110059',
+          addressCountry: 'IN'
+        }
+      },
+      {
+        '@type': 'HVACBusiness',
+        name: 'Keralam Aircon India Private Limited — Commercial Division Office',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '16/557A, Konathedath Road, PO, Kunnumpuram, Desom, Aluva',
+          addressLocality: 'Kochi',
+          addressRegion: 'Kerala',
+          postalCode: '683102',
+          addressCountry: 'IN'
+        }
+      }
+    ],
     areaServed: [
       { '@type': 'City', name: 'New Delhi' },
       { '@type': 'City', name: 'Mumbai' },
@@ -144,6 +179,9 @@ export default function HomePage({ onOpenQuote }) {
 
       {/* 4. Main Features with Technical Blueprint & CAD Drawing Style Graphics */}
       <VrfMainFeaturesSection onOpenQuote={onOpenQuote} />
+
+      {/* 5. Interactive Pan-India Google Maps Presence */}
+      <IndiaPresenceMap />
 
       {/* Final Conversion Action Banner */}
       <CtaSection onOpenQuote={onOpenQuote} settings={settings} />

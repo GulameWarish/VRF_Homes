@@ -336,12 +336,10 @@ export default function SpecSheetsSection({ onOpenQuote }) {
 
                 <div className="flex flex-col sm:flex-row gap-2 pt-2">
                   <a
-                    href={`https://wa.me/918896921318?text=Hello%20VRF%20Homes%20Team%2C%20I%20am%20${encodeURIComponent(formData.fullName)}%20(${encodeURIComponent(formData.profession)})%20and%20I%20have%20requested%20the%20${encodeURIComponent(selectedSheet.title)}.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`mailto:sales@shuklaenterprises.in?subject=${encodeURIComponent(`CAD DWG Request: ${selectedSheet.title}`)}&body=${encodeURIComponent(`Hello VRF Homes Team,\n\nI am ${formData.fullName} (${formData.profession}) and I have requested the ${selectedSheet.title}.`)}`}
                     className="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-colors"
                   >
-                    <span>Request CAD DWG via WhatsApp</span>
+                    <span>Request CAD DWG via Email</span>
                   </a>
 
                   <button

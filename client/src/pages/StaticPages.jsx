@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { 
   Building2, Phone, Mail, MapPin, Clock, 
   ShieldCheck, Award, Users, CheckCircle2, Send, 
-  ExternalLink, MessageCircle, Globe 
+  ExternalLink, Globe 
 } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import api from '../services/api';
+import { submitLead } from '../services/leadService';
 import SocialLinks from '../components/common/SocialLinks';
 
 export function AboutPage({ onOpenQuote }) {
@@ -94,31 +95,24 @@ export function ContactPage({ onOpenQuote }) {
   const cleanPhone = phone.replace(/[^0-9+]/g, '');
   const email = settings?.email || 'sales@shuklaenterprises.in';
 
-  const registeredOffice = settings?.registeredOffice || {
+  const registeredOffice = {
     title: 'Registered Office',
-    address: 'UGF 8, 92/200, Unnao Arcade Building, 5 Gautam Buddha Marg, Lucknow - 226018, Uttar Pradesh, India',
-    mapUrl: 'https://maps.google.com/?q=Unnao+Arcade+Building+5+Gautam+Buddha+Marg+Lucknow+226018'
+    address: '92, 200, 5, Gautam Buddha Marg, Nazirabad, Naka Hindola, Lucknow, Uttar Pradesh 226001',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=92,+200,+5,+Gautam+Buddha+Marg,+Nazirabad,+Naka+Hindola,+Lucknow,+Uttar+Pradesh+226001'
   };
 
-  const delhiOffice = settings?.delhiOffice || {
+  const delhiOffice = {
     title: 'Delhi Office',
-    address: '14A, Uttam Vihar, Block F, Mahavir Enclave Part 3, Bindapur, New Delhi, Delhi - 110059, India',
-    mapUrl: 'https://maps.google.com/?q=14A+Uttam+Vihar+Block+F+Mahavir+Enclave+Part+3+Bindapur+New+Delhi+110059'
+    address: 'D313 A Gali, No 56, 60 Foota Rd, Mahavir Enclave Part 3, Uttam Nagar, Delhi, 110059',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=D313+A+Gali+No+56+60+Foota+Rd+Mahavir+Enclave+Part+3+Uttam+Nagar+Delhi+110059'
   };
 
-  const keralaOffice = settings?.keralaOffice || {
-    title: 'Kerala State Headquarters & Regional Office',
-    buildingName: 'St Joseph Tower',
-    floorAndNo: 'First Floor, Building No. 18/143/08',
-    road: 'Mannuthy Nadathara Road',
-    locality: 'Pattalamkunnu',
-    city: 'Thrissur',
-    district: 'Thrissur',
-    state: 'Kerala',
-    pincode: '680655',
-    address: 'First Floor, Building No. 18/143/08, St. Joseph Tower, Mannuthy Nadathara Road, Pattalamkunnu, Thrissur, Kerala - 680655',
+  const keralaOffice = {
+    title: 'Commercial Division Office',
+    companyName: 'Keralam Aircon India Private Limited',
+    address: 'Keralam Aircon India Private Limited, 16/557A, Konathedath Road, PO, Kunnumpuram, Desom, Aluva, Kochi, Keralam 683102',
     phone: '+91 88969 21318 / +91 92206 01573',
-    mapUrl: 'https://maps.google.com/?q=St+Joseph+Tower+Mannuthy+Nadathara+Road+Pattalamkunnu+Thrissur+Kerala+680655'
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Keralam+Aircon+India+Private+Limited+16/557A+Konathedath+Road+Kunnumpuram+Desom+Aluva+Kochi+Kerala+683102'
   };
 
   const branches = settings?.branches || [
@@ -129,7 +123,7 @@ export function ContactPage({ onOpenQuote }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await api.post('/enquiries', {
+      await submitLead({
         ...formData,
         city: 'Direct Contact Form',
         enquiryType: 'General Enquiry',
@@ -171,21 +165,11 @@ export function ContactPage({ onOpenQuote }) {
             </a>
 
             <a
-              href={`https://wa.me/${cleanPhone.replace('+', '')}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={`mailto:${email}`}
               className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md flex items-center space-x-2"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>WhatsApp Us: {phone}</span>
-            </a>
-
-            <a
-              href={`mailto:${email}`}
-              className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 flex items-center space-x-2"
-            >
-              <Mail className="w-4 h-4 text-cyan-200" />
-              <span>{email}</span>
+              <Mail className="w-4 h-4 text-white" />
+              <span>Email: {email}</span>
             </a>
           </div>
 
@@ -234,8 +218,9 @@ export function ContactPage({ onOpenQuote }) {
                 </p>
 
                 <div className="space-y-1.5 text-xs text-slate-500 border-t border-slate-200/60 pt-3">
+                  <div><strong>Locality:</strong> Nazirabad, Naka Hindola</div>
                   <div><strong>City / State:</strong> Lucknow, Uttar Pradesh</div>
-                  <div><strong>PIN:</strong> 226018</div>
+                  <div><strong>PIN:</strong> 226001</div>
                   <div><strong>Contact:</strong> +91 88969 21318</div>
                 </div>
               </div>
@@ -275,7 +260,8 @@ export function ContactPage({ onOpenQuote }) {
                 </p>
 
                 <div className="space-y-1.5 text-xs text-slate-500 border-t border-slate-200/60 pt-3">
-                  <div><strong>City / Region:</strong> Bindapur, New Delhi</div>
+                  <div><strong>Locality:</strong> Mahavir Enclave Part 3, Uttam Nagar</div>
+                  <div><strong>City / Region:</strong> Delhi</div>
                   <div><strong>PIN:</strong> 110059</div>
                   <div><strong>Contact:</strong> +91 88969 21318</div>
                 </div>
@@ -303,7 +289,7 @@ export function ContactPage({ onOpenQuote }) {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                    Kerala State Office
+                    Commercial Division Office
                   </span>
                 </div>
 
@@ -316,9 +302,9 @@ export function ContactPage({ onOpenQuote }) {
                 </p>
 
                 <div className="space-y-1.5 text-xs text-slate-500 border-t border-slate-200/60 pt-3">
-                  <div><strong>Premises:</strong> St. Joseph Tower, First Floor (18/143/08)</div>
-                  <div><strong>Locality:</strong> Mannuthy Nadathara Road, Pattalamkunnu</div>
-                  <div><strong>City / PIN:</strong> Thrissur, Kerala - 680655</div>
+                  <div><strong>Entity:</strong> Keralam Aircon India Private Limited</div>
+                  <div><strong>Locality:</strong> Kunnumpuram, Desom, Aluva</div>
+                  <div><strong>City / PIN:</strong> Kochi, Kerala - 683102</div>
                   <div><strong>Contacts:</strong> +91 88969 21318 / +91 92206 01573</div>
                 </div>
               </div>
@@ -553,11 +539,12 @@ export function SitemapPage() {
     { label: 'Completed Projects Portfolio', path: '/projects' },
     { label: 'Insights & Technical Resources', path: '/insights' },
     { label: 'Get a Free Estimate', path: '/quote' },
+    { label: 'HVAC Services & Maintenance', path: '/services' },
+    { label: 'Location Hubs & Google Map', path: '/locations' },
     { label: 'About VRF Homes', path: '/about' },
     { label: 'Contact Us & Branches', path: '/contact' },
     { label: 'Privacy Policy', path: '/privacy-policy' },
-    { label: 'Terms of Service', path: '/terms' },
-    { label: 'Admin Login', path: '/admin/login' }
+    { label: 'Terms of Service', path: '/terms' }
   ];
 
   return (

@@ -41,23 +41,23 @@ export default function Footer() {
   const cleanPhone = phone.replace(/[^0-9+]/g, '');
   const email = settings?.email || 'sales@shuklaenterprises.in';
 
-  const registeredOffice = settings?.registeredOffice || {
+  const registeredOffice = {
     title: 'Registered Office',
-    address: 'UGF 8, 92/200, Unnao Arcade Building, 5 Gautam Buddha Marg, Lucknow – 226018, Uttar Pradesh, India',
-    mapUrl: 'https://maps.google.com/?q=Unnao+Arcade+Building+5+Gautam+Buddha+Marg+Lucknow+226018'
+    address: '92, 200, 5, Gautam Buddha Marg, Nazirabad, Naka Hindola, Lucknow, Uttar Pradesh 226001',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=92,+200,+5,+Gautam+Buddha+Marg,+Nazirabad,+Naka+Hindola,+Lucknow,+Uttar+Pradesh+226001'
   };
 
-  const delhiOffice = settings?.delhiOffice || {
+  const delhiOffice = {
     title: 'Delhi Office',
-    address: '14A, Uttam Vihar, Block F, Mahavir Enclave Part 3, Bindapur, New Delhi, Delhi – 110059, India',
-    mapUrl: 'https://maps.google.com/?q=14A+Uttam+Vihar+Block+F+Mahavir+Enclave+Part+3+Bindapur+New+Delhi+110059'
+    address: 'D313 A Gali, No 56, 60 Foota Rd, Mahavir Enclave Part 3, Uttam Nagar, Delhi, 110059',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=D313+A+Gali+No+56+60+Foota+Rd+Mahavir+Enclave+Part+3+Uttam+Nagar+Delhi+110059'
   };
 
-  const keralaOffice = settings?.keralaOffice || {
-    title: 'Kerala State Office',
-    address: 'First Floor, Building No. 18/143/08, St. Joseph Tower, Mannuthy Nadathara Road, Pattalamkunnu, Thrissur – 680655, Kerala, India',
+  const commercialOffice = {
+    title: 'Commercial Division Office',
+    address: 'Keralam Aircon India Private Limited, 16/557A, Konathedath Road, PO, Kunnumpuram, Desom, Aluva, Kochi, Keralam 683102',
     phone: '+91 88969 21318 / +91 92206 01573',
-    mapUrl: 'https://maps.google.com/?q=St+Joseph+Tower+Mannuthy+Nadathara+Road+Pattalamkunnu+Thrissur+Kerala+680655'
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Keralam+Aircon+India+Private+Limited+16/557A+Konathedath+Road+Kunnumpuram+Desom+Aluva+Kochi+Kerala+683102'
   };
 
   return (
@@ -83,7 +83,7 @@ export default function Footer() {
                 'VRF Homes is a premier HVAC engineering & contracting enterprise providing specialized Variable Refrigerant Flow (VRF), central chillers, and precision cooling solutions across luxury residences, commercial complexes, and industrial facilities.'}
             </p>
 
-            {/* Quick Contact Buttons in Footer (Phone, Email, WhatsApp) */}
+            {/* Quick Contact Buttons in Footer (Phone, Email) */}
             <div className="flex flex-wrap gap-2 pt-1">
               <a 
                 href={`tel:${cleanPhone}`}
@@ -91,16 +91,6 @@ export default function Footer() {
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>{phone}</span>
-              </a>
-
-              <a 
-                href={`https://wa.me/${cleanPhone.replace('+', '')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/30 text-xs font-bold transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>WhatsApp</span>
               </a>
 
               <a 
@@ -128,19 +118,19 @@ export default function Footer() {
               Commercial
             </h4>
 
-            {/* Commercial Office Location as requested */}
-            <div className="bg-slate-900/90 p-3 rounded-xl border border-cyan-500/40 mb-4 shadow-sm">
+            {/* Commercial Office Location */}
+            <div className="bg-slate-900/90 p-3 rounded-xl border border-emerald-500/40 mb-4 shadow-sm">
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block mb-1">
-                Commercial Division Office
+                {commercialOffice.title}
               </span>
               <p className="leading-relaxed text-[11px] text-slate-300">
-                16/557A, Konathedath Road Kunnumpuram, PO, Desom, Aluva, Kochi, Kerala 683102
+                {commercialOffice.address}
               </p>
               <div className="text-[10px] text-emerald-400 font-semibold mt-1">
-                Tel: +91 88969 21318 / +91 92206 01573
+                Tel: {commercialOffice.phone}
               </div>
               <a
-                href="https://maps.google.com/?q=Konathedath+Road+Kunnumpuram+Desom+Aluva+Kochi+Kerala+683102"
+                href={commercialOffice.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center text-[10px] font-bold text-emerald-400 hover:text-emerald-300 hover:underline mt-1.5"

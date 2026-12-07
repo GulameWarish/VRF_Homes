@@ -162,12 +162,8 @@ const sendLeadInstantAlerts = async (enquiryData) => {
 
                 <!-- Section 4: Quick Action Desk Buttons -->
                 <div style="text-align: center; padding-top: 10px; border-top: 1px solid #e2e8f0;">
-                  <a href="https://wa.me/${(enquiryData.mobile || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${enquiryData.fullName}, this is VRF Homes Engineering Support regarding your HVAC project inquiry.`)}" 
-                     style="display: inline-block; padding: 12px 22px; background-color: #10b981; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; margin: 4px 6px;">
-                    📲 Reply on WhatsApp
-                  </a>
                   <a href="tel:${enquiryData.mobile}" 
-                     style="display: inline-block; padding: 12px 22px; background-color: #009fe3; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; margin: 4px 6px;">
+                     style="display: inline-block; padding: 12px 22px; background-color: #059669; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; margin: 4px 6px;">
                     📞 Call Client Directly
                   </a>
                   <a href="mailto:${enquiryData.email}?subject=${encodeURIComponent(`VRF Homes HVAC Proposal - ${enquiryData.fullName}`)}" 
@@ -218,7 +214,7 @@ const sendLeadInstantAlerts = async (enquiryData) => {
                     <p>Our senior mechanical HVAC engineer will review your site specifications and contact you shortly with a personalized heat-load recommendation and itemized BOQ.</p>
 
                     <p style="margin-top: 20px; font-size: 13px; color: #64748b;">
-                      Need immediate assistance? Feel free to call or WhatsApp our engineering helpline at <a href="tel:+918896921318" style="color: #009fe3; font-weight: 700; text-decoration: none;">+91 88969 21318</a>.
+                      Need immediate assistance? Feel free to call our engineering helpline at <a href="tel:+918896921318" style="color: #059669; font-weight: 700; text-decoration: none;">+91 88969 21318</a>.
                     </p>
                   </div>
                   <div style="background-color: #f8fafc; padding: 14px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8;">
@@ -279,10 +275,6 @@ export const submitEnquiry = async (req, res) => {
       });
     }
 
-    const whatsappChatUrl = `https://wa.me/918896921318?text=${encodeURIComponent(
-      `Hello VRF Homes Team, I am ${fullName} from ${city} (${mobile}). Requirements: ${req.body.requirements || 'HVAC Consultation & Heat Load Sizing'}`
-    )}`;
-
     // If database is not connected or offline, save in memory and succeed cleanly
     if (mongoose.connection.readyState !== 1) {
       const offlineDoc = {
@@ -310,7 +302,6 @@ export const submitEnquiry = async (req, res) => {
       return res.status(201).json({
         success: true,
         data: offlineDoc,
-        whatsappChatUrl,
         message: 'Thank you! Your HVAC enquiry has been received. Our engineering specialist will contact you within 24 business hours.'
       });
     }
@@ -324,7 +315,6 @@ export const submitEnquiry = async (req, res) => {
     if (recent) {
       return res.status(429).json({
         success: false,
-        whatsappChatUrl,
         message: 'A submission from this contact was already received just now. Our HVAC engineers will connect with you shortly.'
       });
     }
@@ -341,7 +331,6 @@ export const submitEnquiry = async (req, res) => {
     res.status(201).json({
       success: true,
       data: enquiry,
-      whatsappChatUrl,
       message: 'Thank you! Your HVAC enquiry has been received. Our engineering specialist will contact you within 24 business hours.'
     });
   } catch (error) {
@@ -355,14 +344,9 @@ export const submitEnquiry = async (req, res) => {
     inMemoryEnquiries.unshift(offlineDoc);
     sendLeadInstantAlerts(offlineDoc);
 
-    const whatsappChatUrl = `https://wa.me/918896921318?text=${encodeURIComponent(
-      `Hello VRF Homes Team, I am ${req.body.fullName || 'Guest'} from ${req.body.city || 'India'}. Requirements: ${req.body.requirements || 'HVAC Consultation'}`
-    )}`;
-
     res.status(201).json({
       success: true,
       data: offlineDoc,
-      whatsappChatUrl,
       message: 'Thank you! Your HVAC enquiry has been received. Our engineering specialist will contact you within 24 business hours.'
     });
   }

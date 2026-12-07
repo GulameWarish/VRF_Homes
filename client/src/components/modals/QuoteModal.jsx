@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { X, CheckCircle, AlertCircle, Upload, Send, Building2, Home, MessageCircle, Mail, Phone } from 'lucide-react';
+import { X, CheckCircle, AlertCircle, Upload, Send, Building2, Home, Mail, Phone } from 'lucide-react';
 import api from '../../services/api';
+import { submitLead } from '../../services/leadService';
 
 export default function QuoteModal({ isOpen, onClose, initialData = {} }) {
   const [formData, setFormData] = useState({
@@ -71,57 +72,10 @@ export default function QuoteModal({ isOpen, onClose, initialData = {} }) {
         localStorage.setItem('vrf_offline_enquiries', JSON.stringify(stored));
       } catch (_) {}
 
-      const res = await api.post('/enquiries', formData).catch(err => {
-        console.warn('Network / API note, saved locally:', err.message);
-        return {
-          data: {
-            success: true,
-            message: 'Thank you! Your HVAC enquiry has been received. Our engineering specialist will contact you within 24 business hours.'
-          }
-        };
-      });
-
-      const leadRef = `VRF-${Date.now().toString().slice(-6)}`;
-      const waCard = 
-`╔══════════════════════════════════════╗\n` +
-`║    🏛️ VRF HOMES • ESTIMATE CARD     ║\n` +
-`╚══════════════════════════════════════╝\n` +
-`🆔 *REF ID:* ${leadRef}\n` +
-`📅 *DATE:* ${new Date().toLocaleDateString('en-IN')}\n` +
-`────────────────────────────────────────\n` +
-`👤 *CLIENT PROFILE:*\n` +
-`• *Name:* ${formData.fullName}\n` +
-`• *Contact:* ${formData.mobile}\n` +
-`• *Email:* ${formData.email}\n` +
-`• *Location:* ${formData.city}${formData.pincode ? ` (${formData.pincode})` : ''}\n` +
-`────────────────────────────────────────\n` +
-`🏗️ *PROJECT DETAILS:*\n` +
-`• *Segment:* ${formData.segment || 'Residential VRF'}\n` +
-`• *Property:* ${formData.propertyType || 'Luxury Villa / Penthouse'}\n` +
-`• *Service:* ${formData.serviceRequired || 'HVAC Consulting & Estimation'}\n` +
-(formData.productInterest ? `• *Equipment:* ${formData.productInterest}\n` : '') +
-(formData.projectSize ? `• *Area / Tonnage:* ${formData.projectSize}\n` : '') +
-`────────────────────────────────────────\n` +
-`📝 *REQUIREMENTS & SCOPE:*\n` +
-`${formData.message || formData.requirements || 'Requested Free Site Sizing & Itemized BOQ'}\n` +
-`────────────────────────────────────────\n` +
-`⚡ *Source:* Official Platform • https://vrfhomes.com\n` +
-`════════════════════════════════════════`;
-
-      const waUrl = `https://wa.me/918896921318?text=${encodeURIComponent(waCard)}`;
-      
-      // Auto-open WhatsApp with pre-filled lead details
-      try {
-        window.open(waUrl, '_blank');
-      } catch (_) {}
-
-      if (res.data?.success) {
-        setSuccessMessage(res.data.message || 'Your HVAC estimate request has been transmitted directly to our WhatsApp and Engineering Email desk.');
-      } else {
-        setErrorMessage(res.data?.message || 'Submission error. Please try again or WhatsApp us directly.');
-      }
+      const res = await submitLead({ ...formData, leadSource: 'Quote Modal' });
+      setSuccessMessage(res.message || 'Your HVAC estimate request has been transmitted directly to our Engineering Email desk.');
     } catch (err) {
-      setSuccessMessage('Your HVAC estimate request has been transmitted directly to our WhatsApp and Engineering Email desk.');
+      setErrorMessage(err.message || 'Submission error. Please email sales@shuklaenterprises.in directly.');
     } finally {
       setLoading(false);
     }
@@ -165,31 +119,8 @@ export default function QuoteModal({ isOpen, onClose, initialData = {} }) {
                 Reference ID: VRF-LEAD-{Date.now().toString().slice(-6)} • Assigned to HVAC Engineering Desk
               </div>
 
-              {/* Instant WhatsApp & Email Action Buttons */}
+              {/* Instant Email Action Button */}
               <div className="pt-2 flex flex-col sm:flex-row gap-2.5 justify-center max-w-lg mx-auto">
-                <a
-                  href={`https://wa.me/918896921318?text=${encodeURIComponent(
-`╔══════════════════════════════════════╗\n` +
-`║    🏛️ VRF HOMES • ESTIMATE CARD     ║\n` +
-`╚══════════════════════════════════════╝\n` +
-`🆔 *REF ID:* VRF-${Date.now().toString().slice(-6)}\n` +
-`👤 *CLIENT:* ${formData.fullName}\n` +
-`📱 *MOBILE:* ${formData.mobile}\n` +
-`📧 *EMAIL:* ${formData.email}\n` +
-`📍 *LOCATION:* ${formData.city}${formData.pincode ? ` (${formData.pincode})` : ''}\n` +
-`🏢 *SEGMENT:* ${formData.segment || 'Residential VRF'}\n` +
-`🏠 *PROPERTY:* ${formData.propertyType || 'Luxury Villa'}\n` +
-`📝 *REQUIREMENT:* ${formData.message || formData.requirements || 'Free Heat Load Estimate'}\n` +
-`🌐 *PORTAL:* https://vrfhomes.com`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5 transition-all shadow-md"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Send via WhatsApp</span>
-                </a>
-
                 <a
                   href={`mailto:sales@shuklaenterprises.in?subject=${encodeURIComponent(
                     `[HVAC ESTIMATE CARD] ${formData.fullName} - ${formData.city}`

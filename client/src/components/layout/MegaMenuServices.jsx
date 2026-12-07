@@ -68,16 +68,26 @@ export default function MegaMenuServices({ onClose, onOpenQuote }) {
               End-to-end design, factory-standard installation, preventative maintenance, and 24/7 breakdown troubleshooting.
             </p>
           </div>
-          <button
-            onClick={() => {
-              onClose();
-              if (onOpenQuote) onOpenQuote({ enquiryType: 'Technical Consultation' });
-            }}
-            className="inline-flex items-center text-xs font-bold text-[#059669] hover:text-[#047857] group whitespace-nowrap"
-          >
-            <span>Book Certified Technician</span>
-            <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
-          </button>
+          <div className="flex items-center space-x-4">
+            <Link
+              to="/services"
+              onClick={onClose}
+              className="inline-flex items-center text-xs font-bold text-navy-950 hover:text-[#059669] group whitespace-nowrap"
+            >
+              <span>All Services</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <button
+              onClick={() => {
+                onClose();
+                if (onOpenQuote) onOpenQuote({ enquiryType: 'Technical Consultation' });
+              }}
+              className="inline-flex items-center text-xs font-bold text-[#059669] hover:text-[#047857] group whitespace-nowrap"
+            >
+              <span>Book Certified Technician</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
         </div>
 
         {/* 6 Services Grid Cards */}
