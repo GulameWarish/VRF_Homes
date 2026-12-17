@@ -1,110 +1,50 @@
-import api from './api';
-
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+const DEFAULT_WEB3FORMS_KEY = '0035c679-d932-4bdb-a4fc-7fcbbe60d23b';
 
 /**
- * Submit an HVAC enquiry / quote request across:
- * 1. Web3Forms (direct Gmail email delivery)
- * 2. Supabase REST API (persistent PostgreSQL lead storage)
- * 3. Express backend /api/enquiries (fallback & legacy alert pipeline)
+ * Submit an HVAC quote / enquiry directly via Web3Forms
+ * Sends email directly to sales@shuklaenterprises.in and logs in Web3Forms Submissions dashboard.
  */
 export async function submitLead(payload) {
-  const web3Key = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-  const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || DEFAULT_WEB3FORMS_KEY;
   const leadRef = `VRF-${Date.now().toString().slice(-6)}`;
-  const tasks = [];
 
-  // 1. Web3Forms -> Direct Gmail Notification
-  if (web3Key) {
-    tasks.push(
-      fetch(WEB3FORMS_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          access_key: web3Key,
-          subject: `[VRF Homes Lead ${leadRef}] ${payload.fullName || 'Client'} - ${payload.city || 'India'}`,
-          from_name: 'VRF Homes Lead Desk',
-          replyto: payload.email || undefined,
-          reference_id: leadRef,
-          name: payload.fullName || '',
-          phone: payload.mobile || '',
-          email: payload.email || '',
-          city: payload.city || '',
-          pincode: payload.pincode || '',
-          segment: payload.segment || '',
-          property_type: payload.propertyType || '',
-          preferred_brand: payload.preferredBrand || '',
-          service_required: payload.serviceRequired || payload.enquiryType || '',
-          message: payload.message || payload.requirements || 'Requested Free Site Sizing & Itemized BOQ'
-        })
-      }).then(async (res) => {
-        const data = await res.json();
-        if (!res.ok || !data.success) {
-          throw new Error(data.message || 'Web3Forms submission failed');
-        }
-        return data;
-      })
-    );
-  }
-
-  // 2. Supabase -> Enquiries Table
-  if (supabaseUrl && supabaseAnonKey) {
-    const cleanUrl = supabaseUrl.replace(/\/+$/, '');
-    const supabaseHeaders = {
+  const response = await fetch(WEB3FORMS_URL, {
+    method: 'POST',
+    headers: {
       'Content-Type': 'application/json',
-      apikey: supabaseAnonKey,
-      Prefer: 'return=minimal'
-    };
-    if (!supabaseAnonKey.startsWith('sb_publishable_')) {
-      supabaseHeaders.Authorization = `Bearer ${supabaseAnonKey}`;
-    }
-    tasks.push(
-      fetch(`${cleanUrl}/rest/v1/enquiries`, {
-        method: 'POST',
-        headers: supabaseHeaders,
-        body: JSON.stringify({
-          reference_id: leadRef,
-          full_name: payload.fullName || '',
-          mobile: payload.mobile || '',
-          email: payload.email || '',
-          city: payload.city || '',
-          pincode: payload.pincode || '',
-          segment: payload.segment || 'Residential VRF',
-          property_type: payload.propertyType || '',
-          preferred_brand: payload.preferredBrand || '',
-          service_required: payload.serviceRequired || payload.enquiryType || 'General Enquiry',
-          project_size: payload.projectSize || '',
-          message: payload.message || payload.requirements || '',
-          lead_source: payload.leadSource || 'Website'
-        })
-      }).then((res) => {
-        if (!res.ok) {
-          throw new Error(`Supabase insert failed (${res.status})`);
-        }
-        return true;
-      })
-    );
-  }
+      Accept: 'application/json'
+    },
+    body: JSON.stringify({
+      access_key: accessKey,
+      subject: `[VRF Homes Lead ${leadRef}] ${payload.fullName || 'Client'} - ${payload.city || 'India'}`,
+      from_name: 'VRF Homes Lead Desk',
+      replyto: payload.email || undefined,
+      reference_id: leadRef,
+      name: payload.fullName || '',
+      phone: payload.mobile || '',
+      email: payload.email || '',
+      city: payload.city || '',
+      pincode: payload.pincode || '',
+      segment: payload.segment || '',
+      property_type: payload.propertyType || '',
+      preferred_brand: payload.preferredBrand || '',
+      service_required: payload.serviceRequired || payload.enquiryType || '',
+      project_size: payload.projectSize || '',
+      lead_source: payload.leadSource || 'Website',
+      message: payload.message || payload.requirements || 'Requested Free Site Sizing & Itemized BOQ'
+    })
+  });
 
-  // 3. Backend API fallback / primary persistence
-  tasks.push(api.post('/enquiries', payload));
+  const data = await response.json();
 
-  const results = await Promise.allSettled(tasks);
-  const anySucceeded = results.some((r) => r.status === 'fulfilled');
-
-  if (!anySucceeded) {
-    const firstErr = results.find((r) => r.status === 'rejected')?.reason;
-    throw firstErr || new Error('Unable to submit enquiry at the moment.');
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || 'Unable to send your request. Please call +91 88969 21318.');
   }
 
   return {
     success: true,
     leadRef,
-    message: 'Your HVAC estimate request has been sent directly to our Engineering Email desk.'
+    message: 'Your HVAC quote request has been sent directly to our Engineering Email desk.'
   };
 }
