@@ -1,33 +1,51 @@
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 export default function SEO({ title, description, keywords, schemaData }) {
+  const { pathname } = useLocation();
+
   useEffect(() => {
-    // Clean Page Title: prevent repetitive brand suffixes
-    let fullTitle = title || 'VRF Homes | VRF Solution, AC Solution, AC Repairing & New AC Install';
+    let fullTitle = title || 'VRF Homes | HVAC, VRF, VRV & Air Conditioning Engineering in India';
     if (!fullTitle.toLowerCase().includes('vrf home')) {
       fullTitle = `${fullTitle} | VRF Homes`;
     }
     document.title = fullTitle;
 
-    // Meta Description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.name = 'description';
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.content = description || 'Certified VRF solution, AC solution, 24/7 fast AC repairing, preventive AC maintenance AMC, and new AC installation services across New Delhi, Mumbai, Noida, Bangalore, Chennai, Kolkata, Chandigarh, Ahmedabad & Lucknow.';
+    const descText =
+      description ||
+      'Design, installation and maintenance of modern VRF, VRV, central air conditioning, ducting, and HVAC systems for homes, businesses and large facilities across India.';
 
-    // Meta Keywords
-    let metaKeywords = document.querySelector('meta[name="keywords"]');
-    if (!metaKeywords) {
-      metaKeywords = document.createElement('meta');
-      metaKeywords.name = 'keywords';
-      document.head.appendChild(metaKeywords);
-    }
-    metaKeywords.content = keywords || 'vrf ac, vrf system, vrf home, ac repair, ac service, ac installation, ac amc, ductable ac, central ac, vrv ac, cassette ac, hvac, blue star vrf, carrier ac, hitachi ac, o general ac, mitsubishi vrf, voltas ac, lucknow, delhi, kochi, noida, mumbai, bangalore';
+    const setMeta = (attr, key, val) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', val);
+    };
 
-    // Inject JSON-LD Schema if provided
+    setMeta('name', 'description', descText);
+    setMeta(
+      'name',
+      'keywords',
+      keywords ||
+        'HVAC Solutions India, VRF VRV Installation, Central Air Conditioning, Commercial HVAC Services, HVAC Ducting, AC Installation, HVAC AMC, Residential HVAC'
+    );
+
+    const canonicalUrl = `https://vrfhomes.com${pathname === '/' ? '/' : pathname}`;
+    let linkCanonical = document.querySelector('link[rel="canonical"]');
+    if (!linkCanonical) {
+      linkCanonical = document.createElement('link');
+      linkCanonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(linkCanonical);
+    }
+    linkCanonical.setAttribute('href', canonicalUrl);
+
+    setMeta('property', 'og:title', fullTitle);
+    setMeta('property', 'og:description', descText);
+    setMeta('property', 'og:url', canonicalUrl);
+
     let scriptTag = document.getElementById('seo-jsonld');
     if (schemaData) {
       if (!scriptTag) {
@@ -40,7 +58,7 @@ export default function SEO({ title, description, keywords, schemaData }) {
     } else if (scriptTag) {
       scriptTag.remove();
     }
-  }, [title, description, keywords, schemaData]);
+  }, [title, description, keywords, schemaData, pathname]);
 
   return null;
 }

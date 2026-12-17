@@ -130,101 +130,98 @@ export default function ServicesPage({ onOpenQuote }) {
     <>
       <SEO
         title="HVAC Services: VRF Design, AC Installation, Repair & AMC | VRF Homes"
-        description="Certified VRF HVAC design, new AC installation, 24/7 AC repairing, preventive maintenance, and enterprise AMC services across Lucknow, Delhi NCR, Kochi, Mumbai, Bangalore & Pan-India."
-        keywords="vrf services, ac installation, ac repairing, ac maintenance amc, hvac consultation, vrf system upgrade, lucknow, delhi, kochi"
+        description="Certified VRF HVAC design, new AC installation, 24/7 AC repairing, preventive maintenance, and enterprise AMC services across India."
+        keywords="HVAC Services India, VRF VRV Installation, AC Repair, AC Maintenance AMC, HVAC Consultation"
         schemaData={schemaData}
       />
 
-      <section className="bg-navy-950 text-white py-16 px-4 text-center relative overflow-hidden">
-        <div className="max-w-4xl mx-auto relative z-10">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-500/30 mb-4">
-            Certified Mechanical &amp; HVAC Services
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
+      <section className="bg-white border-b border-[#E5E7EB] py-14 sm:py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#0865E8] mb-3">
+            CERTIFIED HVAC SERVICES
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#101B32] font-normal max-w-3xl leading-[1.1]">
             End-to-End VRF &amp; Air Conditioning Services
           </h1>
-          <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-[#5B6475] max-w-2xl leading-relaxed">
             From ASHRAE heat-load engineering and nitrogen-purged VRF installation to rapid inverter diagnostics and 24/7 SLA Annual Maintenance Contracts across India.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <button
+              type="button"
               onClick={() => onOpenQuote?.({ enquiryType: 'Service & Maintenance' })}
-              className="px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs sm:text-sm shadow-lg transition-all"
+              className="px-6 py-3 rounded-md bg-[#0865E8] hover:bg-[#0652BF] text-white font-medium text-sm transition-colors"
             >
               Book Certified Engineer
             </button>
             <a
               href="tel:+918896921318"
-              className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 flex items-center space-x-2 transition-all"
+              className="px-5 py-3 rounded-md bg-white border border-[#D1D5DB] hover:border-[#101B32] text-[#101B32] font-medium text-sm inline-flex items-center gap-2 transition-colors"
             >
-              <PhoneCall className="w-4 h-4 text-emerald-300" />
+              <PhoneCall className="w-4 h-4 text-[#0865E8]" />
               <span>+91 88969 21318</span>
             </a>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-slate-50">
+      <section className="py-14 sm:py-20 bg-[#F7F8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {SERVICES_CATALOG.map((service) => {
-              const Icon = service.icon;
-              return (
-                <div
-                  key={service.slug}
-                  className="bg-white rounded-3xl border border-slate-200 hover:border-emerald-400 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="h-48 relative overflow-hidden bg-slate-200">
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-950/85 backdrop-blur-md text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
-                        {service.badge}
-                      </span>
-                    </div>
-
-                    <div className="p-6">
-                      <div className="flex items-center space-x-2.5 mb-2">
-                        <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center shrink-0">
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <h2 className="text-lg font-extrabold text-navy-950">{service.title}</h2>
-                      </div>
-                      <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                        {service.tagline}
-                      </p>
-                      <ul className="space-y-1.5 mb-4">
-                        {service.highlights.slice(0, 3).map((item, i) => (
-                          <li key={i} className="flex items-start space-x-2 text-xs text-slate-700">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+            {SERVICES_CATALOG.map((service) => (
+              <div
+                key={service.slug}
+                className="bg-white border border-[#E5E7EB] hover:border-[#0865E8]/50 transition-colors overflow-hidden flex flex-col justify-between group"
+              >
+                <div>
+                  <div className="h-48 relative overflow-hidden bg-[#F7F8FA] border-b border-[#E5E7EB]">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                    />
                   </div>
 
-                  <div className="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <Link
-                      to={`/services/${service.slug}`}
-                      className="text-xs font-bold text-[#059669] hover:text-[#047857] inline-flex items-center space-x-1"
-                    >
-                      <span>View Service Specs</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                    <button
-                      onClick={() => onOpenQuote?.({ serviceRequired: service.title, enquiryType: 'Service & Maintenance' })}
-                      className="px-3.5 py-2 rounded-xl bg-navy-950 hover:bg-[#059669] text-white text-[11px] font-bold transition-colors"
-                    >
-                      Book Now
-                    </button>
+                  <div className="p-6">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0865E8] block mb-2">
+                      {service.badge}
+                    </span>
+                    <h2 className="font-serif text-xl sm:text-2xl text-[#101B32] font-normal mb-2">
+                      {service.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#5B6475] leading-relaxed mb-4">
+                      {service.tagline}
+                    </p>
+                    <ul className="space-y-2 mb-4">
+                      {service.highlights.slice(0, 3).map((item, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs text-[#101B32]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0865E8] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="px-6 pb-6 pt-4 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+                  <Link
+                    to={`/services/${service.slug}`}
+                    className="text-xs sm:text-sm font-medium text-[#0865E8] hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>View Service Specs</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => onOpenQuote?.({ serviceRequired: service.title, enquiryType: 'Service & Maintenance' })}
+                    className="px-4 py-2 rounded-md border border-[#101B32] text-[#101B32] hover:bg-[#101B32] hover:text-white text-xs font-medium transition-colors"
+                  >
+                    Book Now
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

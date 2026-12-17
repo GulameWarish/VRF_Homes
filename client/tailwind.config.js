@@ -15,30 +15,39 @@ export default {
     },
     extend: {
       colors: {
+        editorial: {
+          navy: '#101B32',
+          blue: '#0865E8',
+          'blue-dark': '#0652BF',
+          surface: '#F7F8FA',
+          border: '#E5E7EB',
+          muted: '#5B6475',
+        },
         hvac: {
-          50: '#ecfdf5',
-          100: '#d1fae5',
-          200: '#a7f3d0',
-          300: '#6ee7b7',
-          400: '#34d399',
-          500: '#10b981',
-          600: '#059669', // Luxury Emerald Green
-          700: '#047857',
-          800: '#065f46',
-          900: '#064e3b',
+          50: '#eff6ff',
+          100: '#dbeafe',
+          200: '#bfdbfe',
+          300: '#93c5fd',
+          400: '#3b82f6',
+          500: '#0865E8',
+          600: '#0865E8',
+          700: '#0652BF',
+          800: '#1e40af',
+          900: '#101B32',
         },
         navy: {
-          800: '#132238',
-          900: '#0a1628', // Dark Navy Accent
-          950: '#050c18',
+          800: '#1a2947',
+          900: '#101B32',
+          950: '#0B1426',
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       boxShadow: {
-        'premium': '0 10px 40px -10px rgba(5, 150, 105, 0.12), 0 4px 12px rgba(0,0,0,0.04)',
-        'premium-hover': '0 20px 50px -12px rgba(5, 150, 105, 0.22), 0 8px 20px rgba(0,0,0,0.06)',
+        'premium': '0 4px 20px -4px rgba(16, 27, 50, 0.06)',
+        'premium-hover': '0 10px 30px -6px rgba(8, 101, 232, 0.12)',
       }
     },
   },

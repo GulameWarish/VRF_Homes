@@ -12,8 +12,6 @@ export default function ServiceDetailPage({ onOpenQuote }) {
     return <Navigate to="/services" replace />;
   }
 
-  const Icon = service.icon;
-
   const schemaData = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -38,81 +36,75 @@ export default function ServiceDetailPage({ onOpenQuote }) {
         schemaData={schemaData}
       />
 
-      <section className="bg-navy-950 text-white py-14 px-4">
-        <div className="max-w-5xl mx-auto">
-          <Link to="/services" className="inline-flex items-center text-xs font-bold text-emerald-300 hover:underline mb-6">
+      <section className="bg-white border-b border-[#E5E7EB] py-14 px-4">
+        <div className="max-w-6xl mx-auto">
+          <Link to="/services" className="inline-flex items-center text-xs font-medium text-[#0865E8] hover:underline mb-6">
             <ArrowLeft className="w-3.5 h-3.5 mr-1" /> Back to All HVAC Services
           </Link>
 
-          <div className="flex flex-col md:flex-row gap-8 items-center">
+          <div className="flex flex-col md:flex-row gap-10 items-center">
             <div className="flex-1">
-              <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold uppercase tracking-wider border border-emerald-500/30 mb-3">
+              <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0865E8] mb-3">
                 {service.badge}
               </span>
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">{service.title}</h1>
-              <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">{service.description}</p>
+              <h1 className="font-serif text-3xl sm:text-5xl text-[#101B32] font-normal leading-[1.1]">{service.title}</h1>
+              <p className="mt-4 text-sm sm:text-base text-[#5B6475] leading-relaxed">{service.description}</p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <button
+                  type="button"
                   onClick={() => onOpenQuote?.({ serviceRequired: service.title, enquiryType: 'Service & Maintenance' })}
-                  className="px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs sm:text-sm shadow-lg"
+                  className="px-6 py-3 rounded-md bg-[#0865E8] hover:bg-[#0652BF] text-white font-medium text-sm transition-colors"
                 >
                   Request {service.title}
                 </button>
                 <a
                   href="tel:+918896921318"
-                  className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 inline-flex items-center space-x-2"
+                  className="px-5 py-3 rounded-md bg-white border border-[#D1D5DB] hover:border-[#101B32] text-[#101B32] font-medium text-sm inline-flex items-center gap-2 transition-colors"
                 >
-                  <PhoneCall className="w-4 h-4 text-emerald-300" />
+                  <PhoneCall className="w-4 h-4 text-[#0865E8]" />
                   <span>+91 88969 21318</span>
                 </a>
               </div>
             </div>
 
-            <div className="w-full md:w-80 h-60 rounded-2xl overflow-hidden border border-white/15 shadow-2xl shrink-0">
+            <div className="w-full md:w-96 h-64 border border-[#E5E7EB] overflow-hidden shrink-0 bg-[#F7F8FA]">
               <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-14 bg-slate-50">
-        <div className="max-w-5xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm">
-            <div className="flex items-center space-x-2.5 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
-                <Icon className="w-5 h-5" />
-              </div>
-              <h2 className="text-lg font-extrabold text-navy-950">Engineering Scope &amp; Deliverables</h2>
-            </div>
+      <section className="py-14 bg-[#F7F8FA]">
+        <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white p-8 border border-[#E5E7EB]">
+            <h2 className="font-serif text-2xl text-[#101B32] font-normal mb-5">Engineering Scope &amp; Deliverables</h2>
             <ul className="space-y-3">
               {service.highlights.map((h, i) => (
-                <li key={i} className="flex items-start space-x-2.5 text-xs sm:text-sm text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                <li key={i} className="flex items-start gap-2.5 text-sm text-[#101B32]">
+                  <CheckCircle2 className="w-4 h-4 text-[#0865E8] shrink-0 mt-0.5" />
                   <span>{h}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div className="bg-white p-8 border border-[#E5E7EB] flex flex-col justify-between">
             <div>
-              <div className="flex items-center space-x-2.5 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#059669] flex items-center justify-center">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <h2 className="text-lg font-extrabold text-navy-950">Supported Brands &amp; Pan-India SLA</h2>
+              <div className="flex items-center gap-2 mb-3">
+                <ShieldCheck className="w-5 h-5 text-[#0865E8]" />
+                <h2 className="font-serif text-2xl text-[#101B32] font-normal">Supported Brands &amp; Pan-India SLA</h2>
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+              <p className="text-sm text-[#5B6475] leading-relaxed mb-4">
                 Executed by factory-trained engineers for Blue Star, Mitsubishi Electric, Carrier India, O General, Hitachi, Voltas, Trane, and Haier across Lucknow, Delhi NCR, Kochi, Mumbai, Bangalore, Chennai, Kolkata, Chandigarh, and Ahmedabad.
               </p>
             </div>
             <Link
               to="/locations"
-              className="inline-flex items-center text-xs font-bold text-[#059669] hover:underline"
+              className="inline-flex items-center text-sm font-medium text-[#0865E8] hover:underline"
             >
-              <span>View Nearest Regional Hub on Google Map</span>
-              <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              <span>View Regional Service Hubs</span>
+              <ArrowRight className="w-4 h-4 ml-1" />
             </Link>
           </div>
         </div>

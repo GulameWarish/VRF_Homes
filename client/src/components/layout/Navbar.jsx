@@ -1,755 +1,275 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { 
-  Search, Phone, ChevronDown, Menu, X, ArrowRight, 
-  MessageCircle, Building2, Home, Layers, Wrench 
-} from 'lucide-react';
-import api from '../../services/api';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
 
-// Mega Menu Panels
-import MegaMenuResidential from './MegaMenuResidential';
-import MegaMenuCommercial from './MegaMenuCommercial';
-import MegaMenuProducts from './MegaMenuProducts';
-import MegaMenuServices from './MegaMenuServices';
-import SocialLinks from '../common/SocialLinks';
+const SERVICE_DROPDOWN_ITEMS = [
+  { label: 'All HVAC Services', to: '/services' },
+  { label: 'HVAC Design & Consultation', to: '/services/hvac-design-consultation' },
+  { label: 'AC Installation & Commissioning', to: '/services/ac-installation' },
+  { label: 'AC Repair & Troubleshooting', to: '/services/ac-repair-troubleshooting' },
+  { label: 'Preventive AC Maintenance', to: '/services/preventive-maintenance' },
+  { label: 'Annual Maintenance Contract (AMC)', to: '/services/annual-maintenance-contract-amc' },
+  { label: 'System Upgradation & VRF Retrofits', to: '/services/system-upgradation' },
+  { label: 'Residential Solutions', to: '/residential' },
+  { label: 'Commercial Solutions', to: '/commercial' },
+  { label: 'Products & Equipment', to: '/products' }
+];
 
-// Animated Draw Outline Button matching HVAC Theme
-export function DrawOutlineButton({ children, onClick, className = "", lineColor = "bg-white", ...rest }) {
-  return (
-    <button
-      onClick={onClick}
-      {...rest}
-      className={`group relative px-4 xl:px-5 py-2.5 font-extrabold uppercase text-xs tracking-wider text-white transition-all duration-[300ms] hover:text-emerald-200 hover:bg-black/15 overflow-hidden shrink-0 ${className}`}
-    >
-      <span className="relative z-10 flex items-center space-x-1.5">{children}</span>
-
-      {/* TOP */}
-      <span className={`absolute left-0 top-0 h-[2px] w-0 ${lineColor} transition-all duration-100 group-hover:w-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-
-      {/* RIGHT */}
-      <span className={`absolute right-0 top-0 h-0 w-[2px] ${lineColor} transition-all delay-100 duration-100 group-hover:h-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-
-      {/* BOTTOM */}
-      <span className={`absolute bottom-0 right-0 h-[2px] w-0 ${lineColor} transition-all delay-200 duration-100 group-hover:w-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-
-      {/* LEFT */}
-      <span className={`absolute bottom-0 left-0 h-0 w-[2px] ${lineColor} transition-all delay-300 duration-100 group-hover:h-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-    </button>
-  );
-}
-
-// Animated Draw Outline NavLink for Header Navigation Links (HOME, INSIGHTS)
-export function DrawOutlineNavLink({ to, children, className = "", lineColor = "bg-white", ...rest }) {
-  return (
-    <NavLink
-      to={to}
-      {...rest}
-      className={({ isActive }) => `group relative px-3.5 xl:px-4 py-3 font-bold uppercase text-xs xl:text-sm tracking-wide text-white transition-all duration-[300ms] hover:text-emerald-200 hover:bg-black/15 overflow-hidden flex items-center space-x-1 shrink-0 ${
-        isActive ? 'bg-black/20 text-white' : ''
-      } ${className}`}
-    >
-      <span className="relative z-10 flex items-center space-x-1">{children}</span>
-
-      {/* TOP */}
-      <span className={`absolute left-0 top-0 h-[2px] w-0 ${lineColor} transition-all duration-100 group-hover:w-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-
-      {/* RIGHT */}
-      <span className={`absolute right-0 top-0 h-0 w-[2px] ${lineColor} transition-all delay-100 duration-100 group-hover:h-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-
-      {/* BOTTOM */}
-      <span className={`absolute bottom-0 right-0 h-[2px] w-0 ${lineColor} transition-all delay-200 duration-100 group-hover:w-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-
-      {/* LEFT */}
-      <span className={`absolute bottom-0 left-0 h-0 w-[2px] ${lineColor} transition-all delay-300 duration-100 group-hover:h-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-    </NavLink>
-  );
-}
-
-// Draw Outline Menu Trigger for Mega Menus (RESIDENTIAL, COMMERCIAL, PRODUCTS, SERVICES)
-export function DrawOutlineMenuTrigger({ 
-  to, 
-  label, 
-  isOpen, 
-  onMouseEnter, 
-  onMouseLeave, 
-  onClick, 
-  className = "", 
-  lineColor = "bg-white" 
-}) {
-  return (
-    <div
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      className="relative shrink-0"
-    >
-      <Link
-        to={to}
-        onClick={onClick}
-        aria-expanded={isOpen}
-        aria-haspopup="true"
-        className={`group relative px-3.5 xl:px-4 py-3 font-bold uppercase text-xs xl:text-sm tracking-wide text-white transition-all duration-[300ms] hover:text-emerald-200 hover:bg-black/15 overflow-hidden flex items-center space-x-1 ${
-          isOpen ? 'bg-black/25 text-emerald-300' : ''
-        } ${className}`}
-      >
-        <span className="relative z-10 flex items-center space-x-1">
-          <span>{label}</span>
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180 text-emerald-400' : ''}`} />
-        </span>
-
-        {/* TOP */}
-        <span className={`absolute left-0 top-0 h-[2px] w-0 ${lineColor} transition-all duration-100 group-hover:w-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-
-        {/* RIGHT */}
-        <span className={`absolute right-0 top-0 h-0 w-[2px] ${lineColor} transition-all delay-100 duration-100 group-hover:h-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-
-        {/* BOTTOM */}
-        <span className={`absolute bottom-0 right-0 h-[2px] w-0 ${lineColor} transition-all delay-200 duration-100 group-hover:w-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-
-        {/* LEFT */}
-        <span className={`absolute bottom-0 left-0 h-0 w-[2px] ${lineColor} transition-all delay-300 duration-100 group-hover:h-full shadow-[0_0_8px_rgba(255,255,255,0.9)]`} />
-      </Link>
-    </div>
-  );
-}
-
-// Draw Outline Link for Header Top Row (Call Button)
-export function DrawOutlineLink({ children, href, className = "", lineColor = "bg-[#059669]", ...rest }) {
-  return (
-    <a
-      href={href}
-      {...rest}
-      className={`group relative px-3 py-1.5 text-xs font-bold text-navy-950 transition-colors duration-[300ms] hover:text-[#059669] bg-slate-50 overflow-hidden rounded-md border border-slate-200 ${className}`}
-    >
-      <span className="relative z-10 flex items-center space-x-1.5">{children}</span>
-
-      {/* TOP */}
-      <span className={`absolute left-0 top-0 h-[2px] w-0 ${lineColor} transition-all duration-100 group-hover:w-full`} />
-
-      {/* RIGHT */}
-      <span className={`absolute right-0 top-0 h-0 w-[2px] ${lineColor} transition-all delay-100 duration-100 group-hover:h-full`} />
-
-      {/* BOTTOM */}
-      <span className={`absolute bottom-0 right-0 h-[2px] w-0 ${lineColor} transition-all delay-200 duration-100 group-hover:w-full`} />
-
-      {/* LEFT */}
-      <span className={`absolute bottom-0 left-0 h-0 w-[2px] ${lineColor} transition-all delay-300 duration-100 group-hover:h-full`} />
-    </a>
-  );
-}
-
-export default function Navbar({ onOpenQuote, onOpenSearch }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null); // 'residential' | 'commercial' | 'products' | 'services' | null
-  const [mobileAccordion, setMobileAccordion] = useState(null); // 'residential' | 'commercial' | 'products' | 'services' | null
-  const [searchQuery, setSearchQuery] = useState('');
-  const [settings, setSettings] = useState(null);
-
-  const navRef = useRef(null);
-  const leaveTimeoutRef = useRef(null);
-  const navigate = useNavigate();
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const dropdownRef = useRef(null);
   const location = useLocation();
 
-  // Close mega menu on route change
   useEffect(() => {
-    setActiveDropdown(null);
-    setMobileMenuOpen(false);
+    setMobileOpen(false);
+    setServicesOpen(false);
   }, [location.pathname]);
 
-  // Fetch company settings
   useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        const res = await api.get('/settings');
-        if (res.data.success) {
-          setSettings(res.data.data);
-        }
-      } catch (err) {
-        // Fallback default
-      }
-    };
-    fetchSettings();
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Handle outside click & Escape key to close menus
   useEffect(() => {
-    const handleOutsideClick = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
-        setActiveDropdown(null);
-      }
-    };
-
-    const handleKeyDown = (e) => {
+    const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setActiveDropdown(null);
-        setMobileMenuOpen(false);
+        setServicesOpen(false);
+        setMobileOpen(false);
       }
     };
-
-    document.addEventListener('mousedown', handleOutsideClick);
-    window.addEventListener('keydown', handleKeyDown);
-
+    const onClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setServicesOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onClickOutside);
     };
   }, []);
 
-  // Hover Intent Helpers
-  const handleMouseEnter = (menuKey) => {
-    if (leaveTimeoutRef.current) {
-      clearTimeout(leaveTimeoutRef.current);
-    }
-    setActiveDropdown(menuKey);
-  };
+  const navLinkClass = ({ isActive }) =>
+    `relative py-2 text-sm font-medium transition-colors whitespace-nowrap ${
+      isActive
+        ? 'text-[#0865E8] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-[#0865E8]'
+        : 'text-[#101B32] hover:text-[#0865E8]'
+    }`;
 
-  const handleMouseLeave = () => {
-    leaveTimeoutRef.current = setTimeout(() => {
-      setActiveDropdown(null);
-    }, 180);
-  };
-
-  const handleDropdownPanelMouseEnter = () => {
-    if (leaveTimeoutRef.current) {
-      clearTimeout(leaveTimeoutRef.current);
-    }
-  };
-
-  const handleDropdownPanelMouseLeave = () => {
-    leaveTimeoutRef.current = setTimeout(() => {
-      setActiveDropdown(null);
-    }, 180);
-  };
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-      setMobileMenuOpen(false);
-    } else if (onOpenSearch) {
-      onOpenSearch();
-    }
-  };
-
-  const toggleMobileAccordion = (key) => {
-    setMobileAccordion(prev => prev === key ? null : key);
-  };
+  const isServicesActive =
+    location.pathname.startsWith('/services') ||
+    location.pathname.startsWith('/residential') ||
+    location.pathname.startsWith('/commercial') ||
+    location.pathname.startsWith('/products');
 
   return (
-    <header ref={navRef} className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-white/60 shadow-[0_4px_25px_rgba(0,0,0,0.06)]">
-      {/* Top Bar with Brand Logo and Search */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between">
-        
-        {/* VRF HOME Logo (Fluid Responsive Scaling) */}
-        <Link to="/" className="flex items-center space-x-1.5 sm:space-x-2 group shrink-0">
-          <div className="flex items-baseline">
-            <span className="text-2xl xs:text-3xl sm:text-4xl font-black italic tracking-tighter text-[#059669] uppercase drop-shadow-sm group-hover:scale-105 transition-transform">
-              VRF
-            </span>
-            <span className="text-xl xs:text-2xl sm:text-3xl font-extrabold tracking-tight text-navy-950 uppercase ml-1.5 sm:ml-2">
-              HOME
-            </span>
-          </div>
-        </Link>
-
-        {/* Right side: Search Box and Contact Quick Link */}
-        <div className="flex items-center space-x-1.5 sm:space-x-3 md:space-x-5 shrink-0">
-          {/* Search Box as seen in reference image */}
-          <form 
-            onSubmit={handleSearchSubmit} 
-            className="relative hidden sm:flex items-center w-48 md:w-60 lg:w-72"
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-200 border-b ${
+        scrolled
+          ? 'bg-white/95 backdrop-blur-sm border-[#E5E7EB] shadow-[0_2px_12px_rgba(16,27,50,0.04)]'
+          : 'bg-white border-[#E5E7EB]'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-4">
+          {/* Left: VRF Homes Logo */}
+          <Link
+            to="/"
+            className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-[#0865E8] rounded"
+            aria-label="VRF Homes Homepage"
           >
-            <input
-              type="text"
-              placeholder="Search..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-3.5 pr-9 py-1.5 text-xs sm:text-sm bg-slate-50/75 backdrop-blur-md hover:bg-white/90 focus:bg-white border border-slate-300/80 focus:border-[#059669] rounded-md focus:outline-none focus:ring-1 focus:ring-[#059669] text-slate-800 placeholder-slate-400 transition-all shadow-inner"
+            <img
+              src="/vrf-logo.svg"
+              alt="VRF Homes"
+              className="h-9 sm:h-10 w-auto"
+              width="160"
+              height="40"
             />
-            <button
-              type="submit"
-              title="Search"
-              className="absolute right-1 top-1 bottom-1 px-2.5 text-slate-500 hover:text-[#059669] flex items-center justify-center transition-colors"
+          </Link>
+
+          {/* Center: Clean Horizontal Desktop Navigation */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-7 xl:gap-8"
+          >
+            <NavLink to="/" end className={navLinkClass}>
+              Home
+            </NavLink>
+            <NavLink to="/about" className={navLinkClass}>
+              About
+            </NavLink>
+
+            {/* Services Dropdown */}
+            <div
+              ref={dropdownRef}
+              className="relative flex items-center"
+              onMouseEnter={() => setServicesOpen(true)}
+              onMouseLeave={() => setServicesOpen(false)}
             >
-              <Search className="w-4 h-4" />
+              <NavLink
+                to="/services"
+                className={() =>
+                  `relative py-2 inline-flex items-center gap-1 text-sm font-medium transition-colors whitespace-nowrap ${
+                    isServicesActive
+                      ? 'text-[#0865E8] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[2px] after:bg-[#0865E8]'
+                      : 'text-[#101B32] hover:text-[#0865E8]'
+                  }`
+                }
+              >
+                <span>Services</span>
+              </NavLink>
+              <button
+                type="button"
+                aria-label="Toggle Services Menu"
+                aria-expanded={servicesOpen}
+                aria-haspopup="true"
+                onClick={() => setServicesOpen((prev) => !prev)}
+                className="p-1 text-[#101B32] hover:text-[#0865E8] transition-colors"
+              >
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                    servicesOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {servicesOpen && (
+                <div
+                  role="menu"
+                  className="absolute left-0 top-full pt-2 w-72 z-50"
+                >
+                  <div className="bg-white border border-[#E5E7EB] shadow-lg py-2">
+                    {SERVICE_DROPDOWN_ITEMS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        role="menuitem"
+                        onClick={() => setServicesOpen(false)}
+                        className="block px-4 py-2 text-xs sm:text-sm text-[#101B32] hover:bg-[#F7F8FA] hover:text-[#0865E8] transition-colors"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <NavLink to="/projects" className={navLinkClass}>
+              Projects
+            </NavLink>
+            <NavLink to="/insights" className={navLinkClass}>
+              Blog
+            </NavLink>
+            <NavLink to="/contact" className={navLinkClass}>
+              Contact
+            </NavLink>
+          </nav>
+
+          {/* Right: Outlined Pill CTA + Mobile Drawer Trigger */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              to="/quote"
+              className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#101B32] text-[#101B32] hover:bg-[#101B32] hover:text-white text-xs sm:text-sm font-medium transition-colors whitespace-nowrap"
+            >
+              <span>Get a Quote</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              className="lg:hidden p-2 text-[#101B32] hover:text-[#0865E8] border border-[#E5E7EB] rounded-md"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
-          </form>
-
-          {/* Direct Call */}
-          <a
-            href={`tel:${(settings?.phone || '+918896921318').replace(/[^0-9+]/g, '')}`}
-            className="flex items-center space-x-1 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-2.5 sm:px-3.5 py-1.5 rounded-md transition-colors shadow-sm shrink-0"
-          >
-            <Phone className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Call Expert</span>
-          </a>
-
-          {/* Mobile Search Icon */}
-          <button
-            onClick={() => onOpenSearch && onOpenSearch()}
-            className="sm:hidden p-1.5 text-slate-600 hover:text-[#059669]"
-            title="Search"
-          >
-            <Search className="w-5 h-5" />
-          </button>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-1.5 text-slate-700 hover:text-[#059669]"
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          </div>
         </div>
       </div>
 
-      {/* Solid Emerald Glass Navigation Bar */}
-      <nav className="relative bg-gradient-to-r from-[#047857]/95 via-[#059669]/90 to-[#047857]/95 backdrop-blur-xl text-white select-none border-t border-white/10 shadow-[0_8px_30px_rgba(5,150,105,0.25)]">
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
-          <div className="hidden lg:flex items-center justify-between">
-            
-            {/* Primary Nav Links: HOME | RESIDENTIAL | COMMERCIAL | PRODUCTS | SERVICES | INSIGHTS | GET A FREE ESTIMATE */}
-            <div className="flex items-center space-x-0.5 xl:space-x-1 text-[11px] lg:text-xs xl:text-sm font-bold tracking-tight xl:tracking-wide uppercase shrink-0">
-              
-              {/* 1. HOME */}
-              <DrawOutlineNavLink to="/">
-                HOME
-              </DrawOutlineNavLink>
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-white border-t border-[#E5E7EB] px-4 py-5 space-y-1">
+          <NavLink
+            to="/"
+            end
+            className="block py-2.5 px-3 text-sm font-medium text-[#101B32] hover:text-[#0865E8] border-b border-[#F1F5F9]"
+          >
+            Home
+          </NavLink>
+          <NavLink
+            to="/about"
+            className="block py-2.5 px-3 text-sm font-medium text-[#101B32] hover:text-[#0865E8] border-b border-[#F1F5F9]"
+          >
+            About
+          </NavLink>
 
-              {/* 2. RESIDENTIAL (Mega Menu) */}
-              <DrawOutlineMenuTrigger
-                to="/residential"
-                label="RESIDENTIAL"
-                isOpen={activeDropdown === 'residential'}
-                onMouseEnter={() => handleMouseEnter('residential')}
-                onMouseLeave={handleMouseLeave}
-                onClick={() => setActiveDropdown(prev => prev === 'residential' ? null : 'residential')}
+          <div className="border-b border-[#F1F5F9]">
+            <button
+              type="button"
+              onClick={() => setMobileServicesOpen((prev) => !prev)}
+              aria-expanded={mobileServicesOpen}
+              className="w-full flex items-center justify-between py-2.5 px-3 text-sm font-medium text-[#101B32]"
+            >
+              <span>Services</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${
+                  mobileServicesOpen ? 'rotate-180' : ''
+                }`}
               />
+            </button>
+            {mobileServicesOpen && (
+              <div className="pl-5 pb-2 space-y-1 bg-[#F7F8FA]">
+                {SERVICE_DROPDOWN_ITEMS.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="block py-2 px-3 text-xs font-medium text-[#475569] hover:text-[#0865E8]"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
-              {/* 3. COMMERCIAL (Mega Menu) */}
-              <DrawOutlineMenuTrigger
-                to="/commercial"
-                label="COMMERCIAL"
-                isOpen={activeDropdown === 'commercial'}
-                onMouseEnter={() => handleMouseEnter('commercial')}
-                onMouseLeave={handleMouseLeave}
-                onClick={() => setActiveDropdown(prev => prev === 'commercial' ? null : 'commercial')}
-              />
+          <NavLink
+            to="/projects"
+            className="block py-2.5 px-3 text-sm font-medium text-[#101B32] hover:text-[#0865E8] border-b border-[#F1F5F9]"
+          >
+            Projects
+          </NavLink>
+          <NavLink
+            to="/insights"
+            className="block py-2.5 px-3 text-sm font-medium text-[#101B32] hover:text-[#0865E8] border-b border-[#F1F5F9]"
+          >
+            Blog
+          </NavLink>
+          <NavLink
+            to="/contact"
+            className="block py-2.5 px-3 text-sm font-medium text-[#101B32] hover:text-[#0865E8] border-b border-[#F1F5F9]"
+          >
+            Contact
+          </NavLink>
 
-              {/* 4. PRODUCTS (Animated Brand Showcase Mega Menu) */}
-              <DrawOutlineMenuTrigger
-                to="/products"
-                label="PRODUCTS"
-                isOpen={activeDropdown === 'products'}
-                onMouseEnter={() => handleMouseEnter('products')}
-                onMouseLeave={handleMouseLeave}
-                onClick={() => setActiveDropdown(prev => prev === 'products' ? null : 'products')}
-              />
-
-              {/* 5. SERVICES (Mega Menu) */}
-              <DrawOutlineMenuTrigger
-                to="/services"
-                label="SERVICES"
-                isOpen={activeDropdown === 'services'}
-                onMouseEnter={() => handleMouseEnter('services')}
-                onMouseLeave={handleMouseLeave}
-                onClick={() => setActiveDropdown(prev => prev === 'services' ? null : 'services')}
-              />
-
-              {/* 6. INSIGHTS */}
-              <DrawOutlineNavLink to="/insights">
-                INSIGHTS
-              </DrawOutlineNavLink>
-
-              {/* 7. GET A FREE ESTIMATE */}
-              <Link
-                to="/quote"
-                className="group relative px-4 xl:px-5 py-2.5 font-extrabold uppercase text-xs tracking-wider text-white transition-all duration-[300ms] hover:text-emerald-200 hover:bg-black/15 overflow-hidden shrink-0 flex items-center justify-center"
-              >
-                <span>GET A FREE ESTIMATE</span>
-
-                {/* TOP */}
-                <span className="absolute left-0 top-0 h-[2px] w-0 bg-white transition-all duration-100 group-hover:w-full shadow-[0_0_8px_rgba(255,255,255,0.9)]" />
-
-                {/* RIGHT */}
-                <span className="absolute right-0 top-0 h-0 w-[2px] bg-white transition-all delay-100 duration-100 group-hover:h-full shadow-[0_0_8px_rgba(255,255,255,0.9)]" />
-
-                {/* BOTTOM */}
-                <span className="absolute bottom-0 right-0 h-[2px] w-0 bg-white transition-all delay-200 duration-100 group-hover:w-full shadow-[0_0_8px_rgba(255,255,255,0.9)]" />
-
-                {/* LEFT */}
-                <span className="absolute bottom-0 left-0 h-0 w-[2px] bg-white transition-all delay-300 duration-100 group-hover:h-full shadow-[0_0_8px_rgba(255,255,255,0.9)]" />
-              </Link>
-            </div>
+          <div className="pt-4">
+            <Link
+              to="/quote"
+              className="flex items-center justify-center gap-2 w-full py-3 px-5 rounded-full bg-[#0865E8] hover:bg-[#0652BF] text-white text-sm font-medium transition-colors"
+            >
+              <span>Get a Quote</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
-
-        {/* Desktop Mega Menu Dropdown Container */}
-        {activeDropdown && (
-          <div
-            onMouseEnter={handleDropdownPanelMouseEnter}
-            onMouseLeave={handleDropdownPanelMouseLeave}
-            className="hidden lg:block absolute top-full left-0 w-full z-50 normal-case"
-          >
-            {activeDropdown === 'residential' && (
-              <MegaMenuResidential 
-                onClose={() => setActiveDropdown(null)} 
-                onOpenQuote={onOpenQuote} 
-              />
-            )}
-            {activeDropdown === 'commercial' && (
-              <MegaMenuCommercial 
-                onClose={() => setActiveDropdown(null)} 
-                onOpenQuote={onOpenQuote} 
-              />
-            )}
-            {activeDropdown === 'products' && (
-              <MegaMenuProducts 
-                onClose={() => setActiveDropdown(null)} 
-                onOpenQuote={onOpenQuote} 
-              />
-            )}
-            {activeDropdown === 'services' && (
-              <MegaMenuServices 
-                onClose={() => setActiveDropdown(null)} 
-                onOpenQuote={onOpenQuote} 
-              />
-            )}
-          </div>
-        )}
-
-        {/* Mobile Navigation Drawer with Accordion Support */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-navy-950/90 backdrop-blur-2xl text-white border-t border-white/10 px-4 py-5 space-y-3 max-h-[85vh] overflow-y-auto">
-            {/* Search Input */}
-            <form onSubmit={handleSearchSubmit} className="mb-4">
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Search products, brands & articles..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-3 pr-10 py-2.5 text-xs bg-white/10 border border-white/20 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#059669]"
-                />
-                <button type="submit" className="absolute right-3 top-3 text-slate-400">
-                  <Search className="w-4 h-4" />
-                </button>
-              </div>
-            </form>
-
-            {/* 1. HOME */}
-            <Link
-              to="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg font-bold hover:bg-white/10 text-sm tracking-wide"
-            >
-              HOME
-            </Link>
-
-            {/* 2. RESIDENTIAL (Accordion) */}
-            <div className="border-b border-white/10 pb-2">
-              <button
-                onClick={() => toggleMobileAccordion('residential')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg font-bold hover:bg-white/10 text-sm tracking-wide"
-              >
-                <span>RESIDENTIAL</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'residential' ? 'rotate-180 text-[#059669]' : ''}`} />
-              </button>
-
-              {mobileAccordion === 'residential' && (
-                <div className="mt-2 pl-3 pr-2 space-y-2 bg-white/5 rounded-xl p-3 border border-white/10 text-xs">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <Link
-                      to="/residential/luxury-villas"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Home & Villa AC Solutions</div>
-                      <div className="text-[10px] text-slate-400">Central VRF for villas & bungalows</div>
-                    </Link>
-                    <Link
-                      to="/residential/apartments-penthouses"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Apartment HVAC Solutions</div>
-                      <div className="text-[10px] text-slate-400">Compact balcony-friendly units</div>
-                    </Link>
-                    <Link
-                      to="/products?category=Ductable+AC"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Ductable & Cassette AC</div>
-                      <div className="text-[10px] text-slate-400">Concealed false ceiling cooling</div>
-                    </Link>
-                    <Link
-                      to="/products?category=Split+AC"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Split & Tower AC</div>
-                      <div className="text-[10px] text-slate-400">Inverter hi-wall split systems</div>
-                    </Link>
-                    <Link
-                      to="/features"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Smart Home Climate Control</div>
-                      <div className="text-[10px] text-slate-400">Touch BMS & mobile WiFi controls</div>
-                    </Link>
-                    <Link
-                      to="/quote"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Installation & AMC</div>
-                      <div className="text-[10px] text-slate-400">Nitrogen holding tests & service care</div>
-                    </Link>
-                  </div>
-                  <div className="pt-2 border-t border-white/10">
-                    <Link
-                      to="/residential"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block text-center py-2 px-3 rounded-lg bg-[#059669] text-white font-bold text-xs"
-                    >
-                      Explore Residential Solutions →
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 3. COMMERCIAL (Accordion) */}
-            <div className="border-b border-white/10 pb-2">
-              <button
-                onClick={() => toggleMobileAccordion('commercial')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg font-bold hover:bg-white/10 text-sm tracking-wide"
-              >
-                <span>COMMERCIAL</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'commercial' ? 'rotate-180 text-emerald-400' : ''}`} />
-              </button>
-
-              {mobileAccordion === 'commercial' && (
-                <div className="mt-2 pl-3 pr-2 space-y-2 bg-white/5 rounded-xl p-3 border border-white/10 text-xs">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <Link
-                      to="/commercial/corporate-offices"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Office HVAC Solutions</div>
-                      <div className="text-[10px] text-slate-400">Corporate towers & IT parks</div>
-                    </Link>
-                    <Link
-                      to="/commercial/hotels-resorts"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Hotels & Resorts</div>
-                      <div className="text-[10px] text-slate-400">Hospitality guest room comfort</div>
-                    </Link>
-                    <Link
-                      to="/commercial/hospitals"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Hospitals & Healthcare</div>
-                      <div className="text-[10px] text-slate-400">NABH sterile laminar air OT suites</div>
-                    </Link>
-                    <Link
-                      to="/commercial/banquet-halls"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Malls & Retail Spaces</div>
-                      <div className="text-[10px] text-slate-400">High footfall retail cooling</div>
-                    </Link>
-                    <Link
-                      to="/commercial"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Schools & Institutions</div>
-                      <div className="text-[10px] text-slate-400">Campuses & auditoriums</div>
-                    </Link>
-                    <Link
-                      to="/commercial/industrial"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Industrial HVAC Solutions</div>
-                      <div className="text-[10px] text-slate-400">Manufacturing & cleanrooms</div>
-                    </Link>
-                    <Link
-                      to="/products?category=VRF+Air+Conditioning+Systems"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">VRF Systems</div>
-                      <div className="text-[10px] text-slate-400">Central Inverter Condenser banks</div>
-                    </Link>
-                    <Link
-                      to="/products?category=Chiller+Systems"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block p-2 rounded-lg hover:bg-white/10"
-                    >
-                      <div className="font-bold text-emerald-300">Chillers & AHUs</div>
-                      <div className="text-[10px] text-slate-400">Screw chillers & air handling units</div>
-                    </Link>
-                  </div>
-                  <div className="pt-2 border-t border-white/10">
-                    <Link
-                      to="/commercial"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block text-center py-2 px-3 rounded-lg bg-emerald-600 text-white font-bold text-xs"
-                    >
-                      Explore Commercial Solutions →
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 4. PRODUCTS (Accordion with 8 Brands) */}
-            <div className="border-b border-white/10 pb-2">
-              <button
-                onClick={() => toggleMobileAccordion('products')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg font-bold hover:bg-white/10 text-sm tracking-wide"
-              >
-                <span>PRODUCTS (BRANDS)</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'products' ? 'rotate-180 text-indigo-400' : ''}`} />
-              </button>
-
-              {mobileAccordion === 'products' && (
-                <div className="mt-2 pl-3 pr-2 space-y-2 bg-white/5 rounded-xl p-3 border border-white/10 text-xs">
-                  <div className="grid grid-cols-2 gap-2">
-                    {[
-                      { name: 'Blue Star', slug: 'Blue+Star', logo: '/images/brands/blue-star.svg' },
-                      { name: 'Mitsubishi Electric', slug: 'Mitsubishi+Electric', logo: '/images/brands/mitsubishi-electric.svg' },
-                      { name: 'O General', slug: 'O+General', logo: '/images/brands/o-general.svg' },
-                      { name: 'Carrier India', slug: 'Carrier', logo: '/images/brands/carrier.svg' },
-                      { name: 'Hitachi', slug: 'Hitachi', logo: '/images/brands/hitachi.svg' },
-                      { name: 'Voltas', slug: 'Voltas', logo: '/images/brands/voltas.svg' },
-                      { name: 'Trane', slug: 'Trane', logo: '/images/brands/trane.svg' },
-                      { name: 'Haier', slug: 'Haier', logo: '/images/brands/haier.svg' }
-                    ].map((brand, idx) => (
-                      <Link
-                        key={idx}
-                        to={`/products?brand=${brand.slug}`}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="p-2 rounded-lg bg-white/10 hover:bg-white/20 flex flex-col items-center justify-center text-center"
-                      >
-                        <div className="h-6 w-full flex items-center justify-center bg-white rounded p-1 mb-1">
-                          <img src={brand.logo} alt={brand.name} className="max-h-5 object-contain" />
-                        </div>
-                        <span className="text-[11px] font-bold text-white truncate w-full">{brand.name}</span>
-                      </Link>
-                    ))}
-                  </div>
-                  <div className="pt-2 border-t border-white/10">
-                    <Link
-                      to="/products"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block text-center py-2 px-3 rounded-lg bg-indigo-600 text-white font-bold text-xs"
-                    >
-                      Explore All Brands →
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 5. SERVICES (Accordion) */}
-            <div className="border-b border-white/10 pb-2">
-              <button
-                onClick={() => toggleMobileAccordion('services')}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg font-bold hover:bg-white/10 text-sm tracking-wide"
-              >
-                <span>SERVICES</span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'services' ? 'rotate-180 text-amber-400' : ''}`} />
-              </button>
-
-              {mobileAccordion === 'services' && (
-                <div className="mt-2 pl-3 pr-2 space-y-2 bg-white/5 rounded-xl p-3 border border-white/10 text-xs">
-                  <div className="space-y-1.5">
-                    {[
-                      { title: 'HVAC Design & Consultation', slug: 'hvac-design-consultation' },
-                      { title: 'AC Installation', slug: 'ac-installation' },
-                      { title: 'Repair & Troubleshooting', slug: 'ac-repair-troubleshooting' },
-                      { title: 'Preventive Maintenance', slug: 'preventive-maintenance' },
-                      { title: 'Annual Maintenance Contract (AMC)', slug: 'annual-maintenance-contract-amc' },
-                      { title: 'System Upgradation', slug: 'system-upgradation' }
-                    ].map((svc, idx) => (
-                      <Link
-                        key={idx}
-                        to={`/services/${svc.slug}`}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="w-full text-left p-2 rounded-lg hover:bg-white/10 flex items-center justify-between"
-                      >
-                        <span className="font-semibold text-amber-200">{svc.title}</span>
-                        <ArrowRight className="w-3 h-3 text-amber-400" />
-                      </Link>
-                    ))}
-                  </div>
-                  <div className="pt-2 border-t border-white/10">
-                    <Link
-                      to="/services"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block w-full py-2 px-3 rounded-lg bg-amber-500 text-white font-bold text-xs text-center"
-                    >
-                      View All Services →
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 6. INSIGHTS */}
-            <Link
-              to="/insights"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg font-bold hover:bg-white/10 text-sm tracking-wide"
-            >
-              INSIGHTS
-            </Link>
-
-            {/* 7. GET A FREE ESTIMATE */}
-            <div className="pt-2">
-              <Link
-                to="/quote"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center bg-[#059669] hover:bg-[#047857] text-white py-2.5 px-4 rounded-xl font-bold text-xs tracking-wider uppercase flex items-center justify-center shadow-md"
-              >
-                <span>GET A FREE ESTIMATE</span>
-              </Link>
-            </div>
-
-            {/* Contact quick links in drawer */}
-            <div className="pt-3 border-t border-white/10 text-xs text-slate-400 space-y-2">
-              <a 
-                href={`tel:${(settings?.phone || '+91 88969 21318').replace(/[^0-9+]/g, '')}`}
-                className="flex items-center text-slate-300 font-semibold"
-              >
-                <Phone className="w-3.5 h-3.5 mr-2 text-[#059669]" />
-                {settings?.phone || '+91 88969 21318'}
-              </a>
-              <div className="text-[11px] text-slate-400 leading-relaxed">
-                Registered Office: Lucknow | Delhi Office | Kerala Execution: Kochi, Kottayam, Trivandrum
-              </div>
-
-              {/* Official Social Media Channels with Real Logos */}
-              <div className="pt-2">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-2">
-                  Follow Us
-                </span>
-                <SocialLinks size="sm" />
-              </div>
-            </div>
-          </div>
-        )}
-      </nav>
+      )}
     </header>
   );
 }

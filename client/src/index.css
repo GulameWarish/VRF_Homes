@@ -12,21 +12,27 @@
   }
 
   body {
-    @apply bg-slate-50 text-slate-800 antialiased;
+    @apply bg-white text-[#101B32] font-sans antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight text-slate-900;
+  h1, h2 {
+    @apply font-serif tracking-tight text-[#101B32] font-normal;
   }
 
-  /* Safe image and media scaling across all phone and laptop displays */
+  h3, h4, h5, h6 {
+    @apply font-sans tracking-tight text-[#101B32] font-semibold;
+  }
+
   img, svg, video {
     max-width: 100%;
   }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-[#0865E8];
+  }
 }
 
-/* Hide scrollbar for clean horizontal swipeable pills on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -35,13 +41,12 @@
   scrollbar-width: none;
 }
 
-/* Custom premium scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f8fafc;
 }
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
@@ -51,101 +56,21 @@
   background: #94a3b8;
 }
 
-/* ==========================================================================
-   GLASSMORPHISM THEME SYSTEM (Frosted Glass Architecture)
-   ========================================================================== */
-
-/* Light Frosted Glass Panel */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+/* Minimal Editorial Card & Surface Utilities */
+.editorial-card {
+  @apply bg-white border border-[#E5E7EB] transition-colors duration-200;
 }
 
-.glass-panel:hover {
-  background: rgba(255, 255, 255, 0.90);
-  border-color: rgba(5, 150, 105, 0.35);
-  box-shadow: 0 16px 40px -8px rgba(5, 150, 105, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+.editorial-card:hover {
+  @apply border-[#0865E8]/40;
 }
 
-/* Light Frosted Glass Card */
+.glass-panel,
 .glass-card {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  @apply bg-white border border-[#E5E7EB] shadow-sm;
 }
 
-.glass-card:hover {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(5, 150, 105, 0.4);
-  box-shadow: 0 16px 42px -6px rgba(5, 150, 105, 0.15), inset 0 1px 2px 0 rgba(255, 255, 255, 1);
-}
-
-/* Dark Frosted Glass Card */
-.glass-panel-dark, .glass-card-dark {
-  background: rgba(5, 12, 24, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.35), inset 0 1px 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-.glass-panel-dark:hover, .glass-card-dark:hover {
-  background: rgba(5, 12, 24, 0.88);
-  border-color: rgba(16, 185, 129, 0.38);
-  box-shadow: 0 20px 48px 0 rgba(5, 150, 105, 0.20), inset 0 1px 1px 0 rgba(255, 255, 255, 0.24);
-}
-
-/* Frosted Glass Navbar */
-.glass-navbar {
-  background: rgba(5, 12, 24, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
-}
-
-/* Frosted Glass Pills / Badges */
-.glass-pill {
-  background: rgba(255, 255, 255, 0.80);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-.glass-pill-dark {
-  background: rgba(15, 23, 42, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-
-/* Frosted Glass Input Field */
-.glass-input {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(203, 213, 225, 0.85);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
-}
-
-.glass-input:focus {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: #059669;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.02);
-}
-
-/* Glowing Emerald Glow Accents */
-.glass-glow-emerald {
-  box-shadow: 0 0 50px -10px rgba(5, 150, 105, 0.35);
-}
-
-.glow-blue {
-  box-shadow: 0 0 50px -10px rgba(5, 150, 105, 0.35);
+.glass-panel-dark,
+.glass-card-dark {
+  @apply bg-[#101B32] text-white border border-white/10;
 }

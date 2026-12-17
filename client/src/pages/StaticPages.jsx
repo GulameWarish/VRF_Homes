@@ -75,6 +75,8 @@ export function AboutPage({ onOpenQuote }) {
 export function ContactPage({ onOpenQuote }) {
   const [formData, setFormData] = useState({ fullName: '', email: '', mobile: '', message: '' });
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [settings, setSettings] = useState(null);
 
   useEffect(() => {
@@ -122,6 +124,15 @@ export function ContactPage({ onOpenQuote }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitError('');
+
+    if (!formData.fullName.trim() || !formData.email.trim() || !formData.mobile.trim()) {
+      setSubmitError('Please provide your name, email address, and mobile number.');
+      return;
+    }
+
+    setSubmitting(true);
     try {
       await submitLead({
         ...formData,
@@ -131,7 +142,9 @@ export function ContactPage({ onOpenQuote }) {
       });
       setSent(true);
     } catch (err) {
-      alert('Error submitting message: ' + err.message);
+      setSubmitError(err.message || 'Unable to submit message. Please call +91 88969 21318 or email sales@shuklaenterprises.in.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -435,6 +448,11 @@ export function ContactPage({ onOpenQuote }) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-4">
+                {submitError && (
+                  <div role="alert" className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                    {submitError}
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
@@ -485,10 +503,11 @@ export function ContactPage({ onOpenQuote }) {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-hvac-600 hover:bg-hvac-500 text-white font-bold text-xs shadow-md flex items-center justify-center space-x-2"
+                  disabled={submitting}
+                  className="w-full py-3.5 rounded-md bg-[#0865E8] hover:bg-[#0652BF] disabled:opacity-50 text-white font-medium text-sm flex items-center justify-center space-x-2 transition-colors"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Transmit Enquiry</span>
+                  <span>{submitting ? 'Sending Enquiry...' : 'Transmit Enquiry'}</span>
                 </button>
               </form>
             )}
