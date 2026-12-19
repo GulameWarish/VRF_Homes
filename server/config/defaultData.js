@@ -1208,7 +1208,7 @@ export const productsData = [
       slug: 'trane-climate-changer-modular-ahu',
       category: 'Air Handling Units (AHU)',
       tagline: 'Custom Thermal-Break Double-Skin AHU with H14 HEPA Cleanroom Filtration',
-      image: '/images/real/hospital-hvac.webp',
+      image: '/images/equipment/ahu-modular-unit.jpg',
       description: 'Trane Climate Changer custom air handling units are engineered to deliver sterile, precision-conditioned air for hospitals, pharmaceutical facilities, cleanrooms, and corporate buildings.',
       applications: ['Hospital Operation Theatres (OT)', 'Cleanrooms & Laboratories', 'Commercial Towers', 'Museums'],
       keyFeatures: [
@@ -1819,7 +1819,7 @@ export const servicesData = [
       shortDescription: 'Custom architectural climate control for villas, farmhouses, and luxury apartments.',
       fullDescription: 'We transform residential climate comfort with Mitsubishi Electric, Carrier, and O General VRF systems. A single discreet outdoor unit powers concealed duct units across all rooms, keeping balconies clean, preserving false ceilings, and operating quieter than a whisper.',
       icon: 'Home',
-      image: '/images/real/luxury-villa-hero.webp',
+      image: '/images/insights/architectural-ceiling-slot-diffuser.jpg',
       features: ['Architectural False Ceiling Integration', 'Linear Slot Diffuser Coordination', 'Terrace-Mounted Single Condenser', 'Independent Room Thermostats'],
       deliverables: ['Pre-Piping Nitrogen Hold Report', 'Smart Thermostat Setup & App Configuration', '1-Year Free Comprehensive Service'],
       isFeatured: true,

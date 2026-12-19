@@ -74,7 +74,7 @@ const REAL_PROJECTS = [
     equipment: 'O General Tropical Inverter VRF 10 HP',
     units: 'Anti-corrosion marine grade hydrophilic coated condenser coils',
     scope: 'Resistant to saline coastal humidity, extreme whisper-quiet sleep operation down to 21 dB',
-    image: '/images/real/luxury-villa-hero.webp',
+    image: '/images/insights/architectural-ceiling-slot-diffuser.jpg',
     badge: 'Coastal Architecture'
   },
   {

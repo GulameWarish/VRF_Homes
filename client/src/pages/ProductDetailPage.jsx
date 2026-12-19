@@ -7,6 +7,7 @@ import {
 import api from '../services/api';
 import SEO from '../components/common/SEO';
 import ProductCard from '../components/cards/ProductCard';
+import { getProductImages } from '../utils/productImages';
 
 export default function ProductDetailPage({ onOpenQuote }) {
   const { slug } = useParams();
@@ -14,6 +15,7 @@ export default function ProductDetailPage({ onOpenQuote }) {
   const [relatedProducts, setRelatedProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [activeImageView, setActiveImageView] = useState('primary');
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -58,12 +60,20 @@ export default function ProductDetailPage({ onOpenQuote }) {
     );
   }
 
+  const imgs = getProductImages(product);
+  const displayedImage =
+    activeImageView === 'outdoor'
+      ? imgs.outdoor
+      : activeImageView === 'indoor'
+      ? imgs.indoor
+      : imgs.primary;
+
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description,
-    image: product.image,
+    image: imgs.primary,
     category: product.category,
     brand: {
       '@type': 'Brand',
@@ -91,22 +101,56 @@ export default function ProductDetailPage({ onOpenQuote }) {
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-            {/* Product Image Stage */}
-            <div className="bg-white p-4 rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-              <div className="relative h-80 sm:h-96 rounded-2xl overflow-hidden bg-slate-100">
+            {/* Product Image Stage (Indoor + Outdoor) */}
+            <div className="bg-white p-4 rounded-2xl border border-[#E5E7EB] shadow-sm overflow-hidden space-y-3">
+              <div className="relative h-80 sm:h-96 rounded-xl overflow-hidden bg-[#F7F8FA] flex items-center justify-center p-4">
                 <img
-                  src={product.image}
+                  src={displayedImage}
                   alt={product.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
-                <span className="absolute top-4 left-4 bg-navy-950/80 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg border border-white/10">
+                <span className="absolute top-4 left-4 bg-[#101B32] text-white text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded">
                   {product.category}
                 </span>
                 {product.efficiencyRating && (
-                  <span className="absolute bottom-4 left-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded shadow-md">
+                  <span className="absolute bottom-4 left-4 bg-[#0865E8] text-white text-xs font-semibold px-3 py-1 rounded">
                     {product.efficiencyRating}
                   </span>
                 )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setActiveImageView('indoor')}
+                  className={`flex items-center gap-3 p-2.5 rounded-xl border text-left transition-all ${
+                    (activeImageView === 'indoor' || (activeImageView === 'primary' && imgs.defaultView === 'indoor'))
+                      ? 'border-[#0865E8] bg-[#eff6ff]'
+                      : 'border-[#E5E7EB] bg-white hover:border-[#101B32]/40'
+                  }`}
+                >
+                  <img src={imgs.indoor} alt="Indoor Unit" className="w-12 h-12 object-contain rounded bg-white border border-[#E5E7EB] p-1" />
+                  <div>
+                    <div className="text-xs font-semibold text-[#101B32]">Inner (Indoor Unit)</div>
+                    <div className="text-[10px] text-[#5B6475]">Click to view</div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveImageView('outdoor')}
+                  className={`flex items-center gap-3 p-2.5 rounded-xl border text-left transition-all ${
+                    (activeImageView === 'outdoor' || (activeImageView === 'primary' && imgs.defaultView === 'outdoor'))
+                      ? 'border-[#0865E8] bg-[#eff6ff]'
+                      : 'border-[#E5E7EB] bg-white hover:border-[#101B32]/40'
+                  }`}
+                >
+                  <img src={imgs.outdoor} alt="Outdoor Unit" className="w-12 h-12 object-contain rounded bg-white border border-[#E5E7EB] p-1" />
+                  <div>
+                    <div className="text-xs font-semibold text-[#101B32]">Outer (Outdoor Unit)</div>
+                    <div className="text-[10px] text-[#5B6475]">Click to view</div>
+                  </div>
+                </button>
               </div>
             </div>
 

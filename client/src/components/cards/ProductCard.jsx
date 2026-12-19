@@ -1,26 +1,58 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Download } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { getProductImages } from '../../utils/productImages';
 
 export default function ProductCard({ product, onOpenQuote }) {
+  const imgs = getProductImages(product);
+  const [view, setView] = useState(imgs.defaultView);
+  const activeSrc = view === 'outdoor' ? imgs.outdoor : imgs.indoor;
+
   return (
-    <div className="glass-card rounded-2xl border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(5,150,105,0.15)] transition-all duration-300 flex flex-col overflow-hidden group">
-      {/* Product Image */}
-      <div className="relative h-52 bg-gradient-to-b from-slate-50 to-slate-100/90 overflow-hidden flex items-center justify-center p-3">
+    <div className="bg-white rounded-xl border border-[#E5E7EB] hover:border-[#0865E8]/50 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col overflow-hidden group">
+      {/* Product Image with Indoor / Outdoor Switcher */}
+      <div className="relative h-56 bg-[#F7F8FA] overflow-hidden flex items-center justify-center p-4 border-b border-[#E5E7EB]">
         <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+          src={activeSrc}
+          alt={`${product.name} (${view === 'outdoor' ? 'Outdoor Unit' : 'Indoor Unit'})`}
+          loading="lazy"
+          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
         />
-        
+
         {/* Category Badge */}
-        <span className="absolute top-3 left-3 bg-navy-950/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border border-white/10 shadow-xs">
+        <span className="absolute top-3 left-3 bg-[#101B32] text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded">
           {product.category}
         </span>
 
-        {/* Capacity / Efficiency Tag */}
+        {/* Inner / Outer Toggle */}
+        <div className="absolute top-3 right-3 inline-flex rounded-md bg-white border border-[#E5E7EB] p-0.5 shadow-xs">
+          <button
+            type="button"
+            onClick={() => setView('indoor')}
+            className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
+              view === 'indoor'
+                ? 'bg-[#0865E8] text-white'
+                : 'text-[#5B6475] hover:text-[#101B32]'
+            }`}
+          >
+            Inner
+          </button>
+          <button
+            type="button"
+            onClick={() => setView('outdoor')}
+            className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
+              view === 'outdoor'
+                ? 'bg-[#0865E8] text-white'
+                : 'text-[#5B6475] hover:text-[#101B32]'
+            }`}
+          >
+            Outer
+          </button>
+        </div>
+
+        {/* Efficiency Tag */}
         {product.efficiencyRating && (
-          <span className="absolute bottom-3 left-3 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
+          <span className="absolute bottom-3 left-3 bg-[#0865E8] text-white text-[10px] font-semibold px-2 py-0.5 rounded">
             {product.efficiencyRating}
           </span>
         )}
@@ -29,19 +61,18 @@ export default function ProductCard({ product, onOpenQuote }) {
       {/* Body */}
       <div className="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="text-base font-bold text-navy-900 group-hover:text-hvac-600 transition-colors line-clamp-1">
+          <h3 className="text-base font-semibold text-[#101B32] group-hover:text-[#0865E8] transition-colors line-clamp-1">
             {product.name}
           </h3>
-          <p className="text-xs text-slate-500 mt-1.5 line-clamp-2">
+          <p className="text-xs text-[#5B6475] mt-1.5 line-clamp-2">
             {product.description}
           </p>
 
-          {/* Key Features Bullets */}
           {product.keyFeatures && product.keyFeatures.length > 0 && (
             <ul className="mt-3 space-y-1">
               {product.keyFeatures.slice(0, 2).map((feat, i) => (
-                <li key={i} className="text-[11px] text-slate-600 flex items-center">
-                  <Check className="w-3 h-3 text-hvac-500 mr-1.5 shrink-0" />
+                <li key={i} className="text-[11px] text-[#475569] flex items-center">
+                  <Check className="w-3 h-3 text-[#0865E8] mr-1.5 shrink-0" />
                   <span className="truncate">{feat}</span>
                 </li>
               ))}
@@ -50,18 +81,19 @@ export default function ProductCard({ product, onOpenQuote }) {
         </div>
 
         {/* Card Actions */}
-        <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+        <div className="mt-5 pt-4 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
           <Link
             to={`/products/${product.slug}`}
-            className="text-xs font-bold text-slate-700 hover:text-hvac-600 flex items-center"
+            className="text-xs font-medium text-[#101B32] hover:text-[#0865E8] flex items-center"
           >
-            <span>Specs & Details</span>
+            <span>Specs &amp; Details</span>
             <ArrowRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-0.5" />
           </Link>
 
           <button
-            onClick={() => onOpenQuote ? onOpenQuote(product) : null}
-            className="px-3 py-1.5 rounded-lg bg-hvac-50 hover:bg-hvac-600 text-hvac-700 hover:text-white text-xs font-bold transition-all shadow-2xs"
+            type="button"
+            onClick={() => (onOpenQuote ? onOpenQuote(product) : null)}
+            className="px-3 py-1.5 rounded-md bg-[#eff6ff] hover:bg-[#0865E8] text-[#0865E8] hover:text-white text-xs font-medium transition-colors"
           >
             Request Quote
           </button>

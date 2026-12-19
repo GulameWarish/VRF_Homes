@@ -25,7 +25,7 @@ export default function MegaMenuCommercial({ onClose, onOpenQuote }) {
       title: 'Hospitals & Healthcare',
       slug: '/commercial/hospitals',
       desc: 'NABH sterile positive pressure OT suites and terminal H14 HEPA filtration.',
-      image: '/images/real/hospital-hvac.webp',
+      image: '/images/equipment/ahu-modular-unit.jpg',
       badge: 'Cleanrooms & OTs'
     },
     {
