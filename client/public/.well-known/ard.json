@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "name": "VRF Homes",
+  "description": "Engineering-led HVAC, VRF, VRV, central air conditioning, ducting, installation, and AMC services for residential, commercial, and industrial spaces across India.",
+  "url": "https://vrfhomes.com",
+  "documentation": "https://vrfhomes.com/llms.txt",
+  "sitemap": "https://vrfhomes.com/sitemap.xml",
+  "contact": {
+    "email": "sales@shuklaenterprises.in",
+    "telephone": "+91-88969-21318"
+  },
+  "resources": [
+    {
+      "name": "Services Catalog",
+      "url": "https://vrfhomes.com/services",
+      "type": "webpage",
+      "description": "HVAC design, AC installation, repair, preventive maintenance, AMC, and VRF retrofits."
+    },
+    {
+      "name": "Products Catalog",
+      "url": "https://vrfhomes.com/products",
+      "type": "webpage",
+      "description": "Multi-brand VRF, ductable, cassette, tower, AHU, chiller, and split AC systems."
+    },
+    {
+      "name": "Residential Solutions",
+      "url": "https://vrfhomes.com/residential",
+      "type": "webpage",
+      "description": "VRF home air conditioning for luxury villas and apartments."
+    },
+    {
+      "name": "Commercial Solutions",
+      "url": "https://vrfhomes.com/commercial",
+      "type": "webpage",
+      "description": "Central HVAC systems for corporate offices, hospitals, hotels, and industry."
+    },
+    {
+      "name": "Request a Quote",
+      "url": "https://vrfhomes.com/quote",
+      "type": "webpage",
+      "description": "Request an HVAC heat-load sizing or AMC quote."
+    },
+    {
+      "name": "Locations",
+      "url": "https://vrfhomes.com/locations",
+      "type": "webpage",
+      "description": "Pan-India HVAC office and service coverage."
+    }
+  ]
+}

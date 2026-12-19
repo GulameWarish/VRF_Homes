@@ -1,32 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin } from 'lucide-react';
-import api from '../../services/api';
 import SocialLinks from '../common/SocialLinks';
 
 export default function Footer() {
-  const [settings, setSettings] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-    const fetchSettings = async () => {
-      try {
-        const res = await api.get('/settings');
-        if (active && res.data?.success) setSettings(res.data.data);
-      } catch {
-        // Use verified fallback contact details
-      }
-    };
-    fetchSettings();
-    return () => {
-      active = false;
-    };
-  }, []);
-
   const currentYear = new Date().getFullYear();
-  const phone = settings?.phone || '+91 88969 21318';
-  const cleanPhone = phone.replace(/[^0-9+]/g, '');
-  const email = settings?.email || 'sales@shuklaenterprises.in';
+  const phone = '+91 88969 21318';
+  const cleanPhone = '+918896921318';
+  const email = 'sales@shuklaenterprises.in';
+  const settings = null;
 
   const offices = [
     {

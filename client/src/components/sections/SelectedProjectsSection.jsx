@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import api from '../../services/api';
 
 const VERIFIED_FALLBACK_PROJECTS = [
   {
@@ -28,25 +27,7 @@ const VERIFIED_FALLBACK_PROJECTS = [
 ];
 
 export default function SelectedProjectsSection() {
-  const [projects, setProjects] = useState(VERIFIED_FALLBACK_PROJECTS);
-
-  useEffect(() => {
-    let active = true;
-    const loadProjects = async () => {
-      try {
-        const res = await api.get('/projects?limit=3');
-        if (active && res.data?.success && Array.isArray(res.data.data) && res.data.data.length > 0) {
-          setProjects(res.data.data.slice(0, 3));
-        }
-      } catch {
-        // Keep verified fallback projects when API is unavailable
-      }
-    };
-    loadProjects();
-    return () => {
-      active = false;
-    };
-  }, []);
+  const projects = VERIFIED_FALLBACK_PROJECTS;
 
   return (
     <section className="bg-white border-b border-[#E5E7EB]">

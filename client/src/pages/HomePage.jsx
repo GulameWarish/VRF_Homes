@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import api from '../services/api';
+import React from 'react';
 import SEO from '../components/common/SEO';
 
 import HeroSection from '../components/sections/HeroSection';
@@ -10,37 +9,17 @@ import SelectedProjectsSection from '../components/sections/SelectedProjectsSect
 import CtaSection from '../components/sections/CtaSection';
 
 export default function HomePage() {
-  const [settings, setSettings] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-    const fetchSettings = async () => {
-      try {
-        const res = await api.get('/settings');
-        if (active && res.data?.success) {
-          setSettings(res.data.data);
-        }
-      } catch {
-        // Fallback defaults remain active
-      }
-    };
-    fetchSettings();
-    return () => {
-      active = false;
-    };
-  }, []);
-
   const homeSchema = {
     '@context': 'https://schema.org',
     '@type': 'HVACBusiness',
     name: 'VRF Homes',
     url: 'https://vrfhomes.com/',
     logo: 'https://vrfhomes.com/vrf-logo.svg',
-    image: 'https://vrfhomes.com/images/insights/architectural-ceiling-slot-diffuser.jpg',
+    image: 'https://vrfhomes.com/images/hero-architectural-vrf.webp',
     description:
       'Design, installation and maintenance of modern VRF, VRV, central air conditioning, ducting, and HVAC systems for homes, businesses and large facilities across India.',
-    telephone: settings?.phone || '+91 88969 21318',
-    email: settings?.email || 'sales@shuklaenterprises.in',
+    telephone: '+91 88969 21318',
+    email: 'sales@shuklaenterprises.in',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '92, 200, 5, Gautam Buddha Marg, Nazirabad, Naka Hindola',
@@ -61,8 +40,8 @@ export default function HomePage() {
         schemaData={homeSchema}
       />
 
-      <HeroSection settings={settings} />
-      <StatsSection stats={settings?.stats} />
+      <HeroSection />
+      <StatsSection />
       <WhatWeDoSection />
       <ProcessSection />
       <SelectedProjectsSection />

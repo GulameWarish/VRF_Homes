@@ -48,10 +48,11 @@ export default function HeroSection({ settings }) {
           <div className="lg:col-span-6">
             <div className="relative bg-[#F7F8FA] border border-[#E5E7EB] overflow-hidden aspect-[4/3] sm:aspect-[16/11]">
               <img
-                src="/images/insights/architectural-ceiling-slot-diffuser.jpg"
+                src="/images/hero-architectural-vrf.webp"
                 alt="Architectural concealed VRF air conditioning with linear slot ceiling diffuser by VRF Homes"
                 className="w-full h-full object-cover object-center"
                 fetchPriority="high"
+                decoding="async"
                 width="1024"
                 height="768"
               />
